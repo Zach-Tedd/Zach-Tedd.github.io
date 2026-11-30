@@ -1,0 +1,170 @@
+{
+  "name": "Zachary Odhiambo",
+  "title": "Zachary Odhiambo · Engineer, trainer and founder",
+  "description": "Kenyan engineer, trainer and founder building across machine learning, computer vision, IoT and hardware.",
+  "avatar": "portrait",
+  "email": "zacharyodhiambo40@gmail.com",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/zachary-odhiambo-1a07312b8/",
+    "github": "https://github.com/Zach-Tedd",
+    "cvEngineering": "cv/Zachary_Odhiambo_CV.pdf",
+    "cvTraining": "cv/Zachary_Odhiambo_CV_Training_Consulting.pdf"
+  },
+  "intro": {
+    "from": 2023,
+    "to": 2026
+  },
+  "statement": {
+    "before": [
+      "Ideas are",
+      "the easy part."
+    ],
+    "lead": "I build",
+    "after": "that work.",
+    "words": [
+      {
+        "word": "devices",
+        "photo": "buddy-standby",
+        "focus": "50% 40%"
+      },
+      {
+        "word": "lessons",
+        "photo": "talk-green-labs",
+        "focus": "42% 35%"
+      },
+      {
+        "word": "makerspaces",
+        "photo": "printer-a1",
+        "focus": "50% 45%"
+      },
+      {
+        "word": "installations",
+        "photo": "solar-roof",
+        "focus": "55% 70%"
+      },
+      {
+        "word": "communities",
+        "photo": "hubiquitous-cohort",
+        "focus": "50% 45%"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "label": "Experience",
+      "value": "3+ years building tech solutions"
+    },
+    {
+      "label": "Working globally",
+      "value": "Kenya-based"
+    },
+    {
+      "label": "Publication",
+      "value": "IEEE Xplore · PowerAfrica 2025, first author",
+      "href": "https://ieeexplore.ieee.org/document/11289100"
+    },
+    {
+      "label": "Training",
+      "value": "260+ people · 26 enterprises"
+    }
+  ],
+  "about": {
+    "headline": [
+      "I turn ideas into",
+      "things that work."
+    ],
+    "photo": "about-laptop",
+    "photo2": "microsoft",
+    "bio": [
+      "I’m a Kenyan engineer, trainer and founder. I build across machine learning, computer vision, IoT and hardware.",
+      "I’ve trained 260+ people, from children to CEOs, and 26 enterprises in going digital. And I’m building ForZion Technologies to equip schools, hubs and growing organisations.",
+      "Computer Science at DeKUT, graduating May 2027."
+    ],
+    "skills": [
+      "Machine learning & computer vision",
+      "IoT & edge hardware",
+      "Data annotation & model evaluation",
+      "Training & curriculum design",
+      "Automation, ERP & digital presence",
+      "Events, partnerships & MC"
+    ],
+    "workedWith": [
+      "DSAIL · DeKUT",
+      "Mt Kenya Innovation Hub",
+      "WAZIUP · HUBiquitous",
+      "DanChurchAid",
+      "IEEE Kenya Section",
+      "Nexpro Business Solutions",
+      "Juniper Green Gardens",
+      "GDG Nyeri",
+      "Jacob’s Ladder Africa",
+      "EPICS in IEEE"
+    ],
+    "experience": [
+      {
+        "org": "DSAIL, DeKUT",
+        "role": "Research Intern, ML & AI Systems",
+        "when": "Nov 2024 – Present"
+      },
+      {
+        "org": "Mt Kenya Innovation Hub",
+        "role": "Digital Skills & Innovation Consultant",
+        "when": "Jun 2024 – Present"
+      },
+      {
+        "org": "Juniper Green Gardens",
+        "role": "Digital Consultant",
+        "when": "Sep 2026"
+      },
+      {
+        "org": "DanChurchAid · PINCA-Y",
+        "role": "Digitalisation Mentor",
+        "when": "Jul – Sep 2026"
+      },
+      {
+        "org": "Nexpro Business Solutions",
+        "role": "Technology Consultant",
+        "when": "Jan – Mar 2026"
+      },
+      {
+        "org": "HUBiquitous · WAZIUP (EU Horizon 2020)",
+        "role": "Training Programme Lead",
+        "when": "2024 – May 2026"
+      },
+      {
+        "org": "Jacob’s Ladder Africa",
+        "role": "Green Labs startup programme",
+        "when": "Jan – Dec 2025"
+      }
+    ],
+    "recognition": [
+      {
+        "title": "DOUSE, first author · IEEE PowerAfrica Conference, on IEEE Xplore",
+        "year": "2025"
+      },
+      {
+        "title": "Best Performer at DeKUT · Data Science Africa PhysioNet Challenge",
+        "year": "2025"
+      },
+      {
+        "title": "AMD ROCm Certified Associate",
+        "year": "2026"
+      },
+      {
+        "title": "Certificate of Appreciation · IEEE KSYP Congress",
+        "year": "2026"
+      },
+      {
+        "title": "Technical Paper Reviewer · IEEE SIME",
+        "year": "2026"
+      }
+    ]
+  },
+  "footer": {
+    "lines": [
+      "Have an idea?",
+      "Let’s make it work."
+    ],
+    "place": "Kenya"
+  }
+}

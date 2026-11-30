@@ -1,0 +1,274 @@
+[
+  {
+    "photo": "water-epics",
+    "title": "EPICS in IEEE",
+    "line": "Solar water purification, 2025",
+    "place": "Hillcrest Secondary School, Nakuru",
+    "story": "A solar water-purification system that removes salt and excess fluoride, built for a school in Nakuru.",
+    "note": "IEEE DeKUT humanitarian project with EPICS in IEEE, 2025. I sat on the technical committee.",
+    "focus": "50% 30%"
+  },
+  {
+    "photo": "buddy-standby",
+    "title": "Buddy",
+    "line": "Final-year project, 2026",
+    "place": "DeKUT, Nyeri",
+    "story": "Buddy on standby: a voice-first learning companion for CBC Junior Secondary, on a handheld about half the size of a phone.",
+    "note": "Solo project. Version 1 MVP.",
+    "focus": "50% 45%"
+  },
+  {
+    "photo": "hubiquitous-cohort",
+    "title": "HUBiquitous",
+    "line": "Training cohort",
+    "place": "DeKUT, Nyeri",
+    "story": "One of the cohorts from HUBiquitous, the WAZIUP programme where I went from trainee to Training Programme Lead.",
+    "note": "200+ students trained in IoT, ML, computer vision and data.",
+    "focus": "50% 50%"
+  },
+  {
+    "photo": "print-timelapse",
+    "video": "print-timelapse",
+    "title": "Makerspace",
+    "line": "A print in progress",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "Parts coming off the printer bed. The makerspace exists so builders leave with presentable MVPs, not breadboards.",
+    "note": "",
+    "focus": "50% 50%"
+  },
+  {
+    "photo": "talk-green-labs",
+    "title": "Jacob’s Ladder Africa",
+    "line": "Green Labs, 2025",
+    "place": "Kenya",
+    "story": "Speaking during the Green Labs startup programme, a year of discovery, bootcamps, proof of concept and fieldwork.",
+    "note": "",
+    "focus": "40% 35%"
+  },
+  {
+    "photo": "shos-field",
+    "title": "SHOS",
+    "line": "Smart Hive Optimization System, 2025",
+    "place": "Out in the field",
+    "story": "On the road to meet beekeepers and validate their problems before building. What we heard paused the idea at research stage.",
+    "note": "Lesson: validate with users before you build.",
+    "focus": "40% 40%"
+  },
+  {
+    "photo": "iot-training",
+    "title": "IoT training",
+    "line": "ESP32 + Firebase session",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "A hands-on IoT session at the Hub: wiring an ESP32 and pushing its readings to the cloud.",
+    "note": "60+ people trained at the Hub, children included.",
+    "focus": "40% 40%"
+  },
+  {
+    "photo": "solar-roof",
+    "title": "IEEE DeKUT",
+    "line": "Rooftop solar install",
+    "place": "Kenya",
+    "story": "Getting panels onto the roof for one of IEEE DeKUT’s humanitarian solar projects.",
+    "note": "",
+    "focus": "55% 70%"
+  },
+  {
+    "photo": "solar-ground",
+    "title": "IEEE DeKUT",
+    "line": "Solar installation",
+    "place": "Kenya",
+    "story": "Suited up beside a ground-mounted array on one of IEEE DeKUT’s humanitarian solar projects.",
+    "note": "",
+    "focus": "50% 35%"
+  },
+  {
+    "photo": "pinca-y",
+    "title": "PINCA-Y",
+    "line": "DanChurchAid, 2026",
+    "place": "Mt Kenya Hub",
+    "story": "PINCA-Y, the DanChurchAid youth climate-action programme where I led the digitalisation track.",
+    "note": "26 enterprises trained; 11 green enterprises around Nakuru supported one to one.",
+    "focus": "50% 40%"
+  },
+  {
+    "photo": "printer-a1",
+    "title": "Makerspace",
+    "line": "Bambu Lab A1",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "One of the machines learners use to turn a design into a part they can hold.",
+    "note": "",
+    "focus": "50% 45%"
+  },
+  {
+    "photo": "ieee-cs-techx",
+    "title": "IEEE Computer Society",
+    "line": "TechX",
+    "place": "DeKUT, Nyeri",
+    "story": "With the IEEE Computer Society DeKUT team, where I serve as Secretary.",
+    "note": "",
+    "focus": "55% 35%"
+  },
+  {
+    "photo": "off-the-clock",
+    "title": "Off the clock",
+    "line": "Hobbies and other interests",
+    "place": "Kenya",
+    "story": "Away from the desk: painting, boxing, trips to the coast and the odd quad ride.",
+    "note": "",
+    "focus": "50% 50%"
+  },
+  {
+    "photo": "js-ai-nairobi",
+    "title": "JS & AI Nairobi",
+    "line": "Meetup",
+    "place": "Microsoft, Nairobi",
+    "story": "At the JS & AI meetup in Nairobi.",
+    "note": "",
+    "focus": "40% 45%"
+  },
+  {
+    "photo": "water-site",
+    "title": "EPICS in IEEE",
+    "line": "On site, 2025",
+    "place": "Hillcrest Secondary School, Nakuru",
+    "story": "On site for the solar water-purification project.",
+    "note": "",
+    "focus": "50% 30%"
+  },
+  {
+    "photo": "microsoft",
+    "title": "Microsoft",
+    "line": "Learn Student Ambassador",
+    "place": "Nairobi",
+    "story": "At Microsoft’s Nairobi office. I’m a Microsoft Learn Student Ambassador.",
+    "note": "",
+    "focus": "25% 35%"
+  },
+  {
+    "photo": "talk-innovation-week",
+    "title": "Mt Kenya Innovation Week",
+    "line": "2026",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "Speaking at Mt Kenya Innovation Week 2026, which I co-organised.",
+    "note": "",
+    "focus": "50% 30%"
+  },
+  {
+    "photo": "showcase",
+    "title": "Showcase",
+    "line": "Presenting to visitors",
+    "place": "Kenya",
+    "story": "Walking visitors through a build at an outdoor innovation showcase.",
+    "note": "",
+    "focus": "70% 40%"
+  },
+  {
+    "photo": "ieee-imas",
+    "title": "IEEE IMAS 2025",
+    "line": "Conference",
+    "place": "Nairobi",
+    "story": "Between sessions at IEEE IMAS 2025 in Nairobi.",
+    "note": "",
+    "focus": "50% 35%"
+  },
+  {
+    "photo": "prusa-build",
+    "title": "Makerspace set-up",
+    "line": "Assembling a Prusa",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "Building the Hub’s first printers: the ForZion set-up that became the makerspace.",
+    "note": "",
+    "focus": "50% 45%"
+  },
+  {
+    "photo": "vex-robot",
+    "video": "vex-robot",
+    "title": "Robotics showcase",
+    "line": "Mt Kenya Innovation Week 2026",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "The robotics showcase for the children’s training at Mt Kenya Innovation Week. I prepared all of it.",
+    "note": "Children at the Hub learn robotics, basic AI and Scratch.",
+    "focus": "50% 50%"
+  },
+  {
+    "photo": "talk-stage",
+    "title": "On stage",
+    "line": "Talk",
+    "place": "Mt Kenya Hub",
+    "story": "Taking questions after a talk.",
+    "note": "",
+    "focus": "45% 40%"
+  },
+  {
+    "photo": "makerspace-shelf",
+    "title": "Makerspace",
+    "line": "Checking a print",
+    "place": "Kenya",
+    "story": "Checking a finished part beside the print farm.",
+    "note": "",
+    "focus": "45% 35%"
+  },
+  {
+    "photo": "techx-umemesense",
+    "title": "TechX",
+    "line": "With Umemesense",
+    "place": "DeKUT, Nyeri",
+    "story": "With the Umemesense team at TechX.",
+    "note": "",
+    "focus": "40% 40%"
+  },
+  {
+    "photo": "conference",
+    "title": "Conference",
+    "line": "Listening in",
+    "place": "Nairobi",
+    "story": "In the audience, taking notes.",
+    "note": "",
+    "focus": "55% 30%"
+  },
+  {
+    "photo": "drone-neo2",
+    "title": "Hardware",
+    "line": "DJI Neo 2",
+    "place": "Kenya",
+    "story": "A DJI Neo 2 Fly More kit, unboxed.",
+    "note": "",
+    "focus": "60% 55%"
+  },
+  {
+    "photo": "about-laptop",
+    "title": "IEEE IMAS 2025",
+    "line": "Between sessions",
+    "place": "Nairobi",
+    "story": "Working between sessions at IEEE IMAS 2025.",
+    "note": "",
+    "focus": "55% 35%"
+  },
+  {
+    "photo": "buddy-on",
+    "title": "Buddy",
+    "line": "Screen on",
+    "place": "DeKUT, Nyeri",
+    "story": "Buddy awake and ready for a question.",
+    "note": "",
+    "focus": "50% 50%"
+  },
+  {
+    "photo": "prusa-build-2",
+    "title": "Makerspace set-up",
+    "line": "Printer build",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "Another printer coming together for the Hub’s makerspace.",
+    "note": "",
+    "focus": "50% 45%"
+  },
+  {
+    "photo": "portrait-formal",
+    "title": "Portrait",
+    "line": "Nairobi",
+    "place": "Nairobi",
+    "story": "Dressed for the evening session.",
+    "note": "",
+    "focus": "50% 30%"
+  }
+]

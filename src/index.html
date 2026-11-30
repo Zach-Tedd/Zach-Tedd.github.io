@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,800&family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true" data-to="{{YEAR_TO}}">
+  <p class="iname">{{NAME_UPPER}}</p>
+  <div class="iyears"><span class="iyr" id="iyr">{{YEAR_FROM}}</span><span class="iline"><i></i></span></div>
+  <button class="iskip" type="button">Skip</button>
+</div>
+
+<header class="hdr" id="hdr">
+  <a class="me" href="#home"><img src="{{AVATAR}}" alt="" width="34" height="34"><span>{{NAME}}</span></a>
+  <nav class="mid" aria-label="Main"><a href="#about">+ About</a><a href="#projects">+ Work</a></nav>
+  <a class="cta" href="#contact">+ Get in touch</a>
+  <button class="menubtn" type="button" aria-expanded="false" aria-controls="menu">+ Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#about"><span>+ About</span></a>
+    <a href="#projects"><span>+ Work</span></a>
+    <a href="#field"><span>+ In the field</span></a>
+    <a href="#contact"><span>+ Get in touch</span></a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="view home" data-view="home">
+    <section class="hero">
+      {{STATEMENT}}
+      <dl class="stats">{{STATS}}</dl>
+    </section>
+
+    <section class="skillsband" aria-label="Skills and tools">
+      <p class="label">Skills &amp; tools</p>
+      {{SKILLS}}
+      <p class="label">Worked with</p>
+      {{WORKED}}
+    </section>
+
+    <section class="work" id="work" aria-label="The work">
+      <div class="wstick">
+        <h2 class="wtitle"><span class="wthe">The</span><span class="wwork">Work</span></h2>
+        <div class="mosaic" aria-hidden="true">{{MOSAIC}}</div>
+      </div>
+    </section>
+
+    <section class="workcta" aria-label="All work">
+      <p class="label">{{PROJECT_COUNT}} projects across engineering, research, ventures, training, leadership and volunteering.</p>
+      <a class="ctabig" href="#projects"><span>See all the work</span><span class="arrow">→</span></a>
+    </section>
+
+    <section class="field" id="field" aria-label="In the field">
+      <div class="fstick">
+        <div class="fhead"><p>In the field</p><p class="hint">Drag or scroll · tap a photo</p></div>
+        <div class="stage" id="stage"><div class="grid" id="grid">{{GALLERY}}</div></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="view projects" data-view="projects" hidden>
+    <header class="phead">
+      <p class="crumb"><a href="#home">+ Home</a><span>{{PROJECT_COUNT}} projects</span></p>
+      <h2 class="ptitle">The work</h2>
+    </header>
+    <section class="list all" aria-label="Projects">{{WORK_LIST}}</section>
+  </section>
+
+  {{ABOUT}}
+  {{PROJECTS}}
+
+  <footer class="foot" id="contact">
+    <p class="label">Get in touch</p>
+    <h2 class="fbig"><span>{{FOOT1}}</span><span>{{FOOT2}}</span></h2>
+    <div class="fmail"><a href="mailto:{{EMAIL}}">{{EMAIL}}</a><button type="button" class="copy" data-copy="{{EMAIL}}">Copy</button></div>
+    <div class="flinks">
+      <a href="{{CV_ENG}}" target="_blank" rel="noopener">+ CV · Engineering</a>
+      <a href="{{CV_TRAIN}}" target="_blank" rel="noopener">+ CV · Training &amp; Consulting</a>
+      <a href="{{LINKEDIN}}" target="_blank" rel="noopener">+ LinkedIn</a>
+      <a href="{{GITHUB}}" target="_blank" rel="noopener">+ GitHub</a>
+    </div>
+    <p class="fbase"><span>{{NAME}} {{YEAR}}</span><span>{{PLACE}}</span></p>
+  </footer>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lbbg"></div>
+  <div class="lbblur"><img alt=""></div>
+  <div class="lbfig"></div>
+  <div class="lbtitle">
+    <h3></h3>
+    <p class="l1"></p>
+    <p class="l2"></p>
+    <button type="button" class="lbinfo">+ Info</button>
+  </div>
+  <div class="lbstory"><p class="big"></p><p class="note"></p></div>
+  <button type="button" class="lbclose">Close</button>
+  <div class="lbnav"><button type="button" class="prev" aria-label="Previous photo">←</button><span class="count"></span><button type="button" class="nextp" aria-label="Next photo">→</button></div>
+</div>
+
+<script id="gallery-data" type="application/json">{{GALLERY_JSON}}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

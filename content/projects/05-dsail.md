@@ -1,0 +1,31 @@
+---
+category: Research
+title: DSAIL research
+summary: Research intern at DSAIL, DeKUT, building computer-vision and audio ML that works outside the lab.
+role: Research Intern, ML & AI Systems
+when: Nov 2024 – now
+stack: YOLOv8, OpenCV, QGIS, Rasterio, Sentinel-2, Label Studio, MongoDB
+status: Ongoing
+cover: ph-contour
+links: []
+---
+
+## Coffee or forest?
+Telling coffee farms from forest using drone and satellite imagery: leaf structure, heat signatures and planting-line patterns. Models reached 90% while still in development.
+
+![Mapping placeholder](ph-contour)
+
+## Wildlife on a live feed
+A YOLOv8 classifier on the DeKUT Conservancy camera feed. I captured and annotated video, prepared datasets, supported training and reviewed predictions.
+
+> YOLOv8 | live conservancy feed
+
+## Data that holds up
+10,000+ high-resolution images annotated in Label Studio and QuPath, with error analysis on false positives, missed detections and class imbalance. I now mentor junior interns and review their work.
+
+> 10,000+ | images annotated
+
+## Listening to the forest
+EcoGuard: bioacoustic monitoring with BirdNET and PERCH for chainsaws, gunshots, vehicles and human voices.
+
+![Audio placeholder](ph-ecoguard)
