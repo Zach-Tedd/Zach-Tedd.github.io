@@ -14,6 +14,10 @@ const rel = (...p) => path.join(root, ...p);
 
 const SIZES = { s: 720, m: 1280, l: 2000 };
 
+// The rotating photo on the home page: always 3:2, on every screen, so a crop
+// that looks right on a phone looks the same on a laptop.
+const HERO = { ratio: 3 / 2, widths: [640, 960, 1440, 2000] };
+
 const esc = (v = '') => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -55,34 +59,80 @@ async function photo(key) {
   return info;
 }
 
+// "50% 20%" -> { x: 0.5, y: 0.2 }: which part of a photo to keep when it is cropped.
+function parseFocus(focus = '50% 50%') {
+  const [x, y] = focus.split(/\s+/).map((v) => Math.min(1, Math.max(0, parseFloat(v) / 100)));
+  return { x, y };
+}
+
+// The film look (same recipe as --film in styles.css), as one colour matrix.
+// Baking it into the file means the browser only has to slide plain pictures.
+function filmMatrix() {
+  const mul = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((t, v, k) => t + v * b[k][j], 0)));
+  const sepia = (v) => { const i = 1 - v; return [
+    [0.393 + 0.607 * i, 0.769 - 0.769 * i, 0.189 - 0.189 * i],
+    [0.349 - 0.349 * i, 0.686 + 0.314 * i, 0.168 - 0.168 * i],
+    [0.272 - 0.272 * i, 0.534 - 0.534 * i, 0.131 + 0.869 * i]]; };
+  const saturate = (v) => [
+    [0.213 + 0.787 * v, 0.715 - 0.715 * v, 0.072 - 0.072 * v],
+    [0.213 - 0.213 * v, 0.715 + 0.285 * v, 0.072 - 0.072 * v],
+    [0.213 - 0.213 * v, 0.715 - 0.715 * v, 0.072 + 0.928 * v]];
+  return mul(saturate(0.8), sepia(0.16));
+}
+const FILM = { matrix: filmMatrix(), gain: 0.9 * 0.84, lift: (0.5 - 0.45) * 255 * 0.84 };
+
+async function heroPhoto(key, focus) {
+  const { data, info } = await sharp(await findPhoto(key)).rotate().flatten({ background: '#f3f4f6' })
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const cw = Math.min(w, Math.round(h * HERO.ratio));
+  const ch = Math.min(h, Math.round(cw / HERO.ratio));
+  const f = parseFocus(focus);
+  const area = { left: Math.round((w - cw) * f.x), top: Math.round((h - ch) * f.y), width: cw, height: ch };
+  const widths = [...HERO.widths.filter((v) => v < cw), Math.min(cw, HERO.widths.at(-1))];
+  const files = [];
+  for (const width of widths) {
+    const file = `img/hero-${key}-${width}.webp`;
+    await sharp(data).extract(area).resize({ width })
+      .recomb(FILM.matrix).linear(FILM.gain, FILM.lift)
+      .webp({ quality: 80 }).toFile(path.join(out, file));
+    files.push({ file, width });
+  }
+  return { files, w: cw, h: ch };
+}
+
 // Project Markdown: frontmatter + "## Step" sections.
 // Inside a step: paragraphs, one optional image line ![alt](photo-key),
 // or one optional stat line "> 92.3% | precision, up from 85.4%".
+// To steer a crop, add a focus after the photo: ![alt](photo-key "50% 20%").
 function parseProject(file, raw) {
   const { data, content } = matter(raw);
   const slug = path.basename(file, '.md').replace(/^\d+-/, '');
   const steps = content.split(/^## /m).slice(1).map((block) => {
     const [title, ...rest] = block.split('\n');
-    let image = null, alt = '', stat = null, video = null;
+    let image = null, alt = '', stat = null, video = null, focus = '';
     const paras = [];
     for (const line of rest.join('\n').split(/\n\s*\n/)) {
       const t = line.trim();
       if (!t) continue;
-      const vid = t.match(/^!video\[(.*?)\]\((.+?)\)$/);
-      const img = t.match(/^!\[(.*?)\]\((.+?)\)$/);
+      const vid = t.match(/^!video\[(.*?)\]\((\S+?)\)$/);
+      const img = t.match(/^!\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
       const st = t.match(/^>\s*(.+?)\s*\|\s*(.+)$/);
       if (vid) { alt = vid[1]; image = vid[2]; video = `media/${vid[2]}.mp4`; }
-      else if (img) { alt = img[1]; image = img[2]; }
+      else if (img) { alt = img[1]; image = img[2]; focus = img[3] || ''; }
       else if (st) stat = { value: st[1], label: st[2] };
       else paras.push(t.replace(/\n/g, ' '));
     }
-    return { title: title.trim(), text: paras, image, alt, stat, video };
+    return { title: title.trim(), text: paras, image, alt, stat, video, focus };
   });
   return { slug, ...data, links: data.links || [], steps };
 }
 
-const pic = (p, size = 's', alt = '', cls = '', focus = '', lazy = true) => p
-  ? `<img class="${cls}" src="${p[size]}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${focus ? ` style="object-position:${esc(focus)}"` : ''}>`
+// With "sizes", the browser picks the sharpest file it needs for that screen.
+const srcset = (p) => [...new Map(Object.entries(SIZES).map(([k, w]) => [Math.min(w, p.w), p[k]]))]
+  .map(([w, f]) => `${f} ${w}w`).join(', ');
+const pic = (p, size = 's', alt = '', cls = '', focus = '', lazy = true, sizes = '') => p
+  ? `<img class="${cls}"${sizes ? ` srcset="${srcset(p)}" sizes="${sizes}"` : ''} src="${p[size]}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${focus ? ` style="object-position:${esc(focus)}"` : ''}>`
   : '';
 
 async function main() {
@@ -99,13 +149,19 @@ async function main() {
 
   // Process every photo the content refers to.
   const avatar = await photo(site.avatar);
-  for (const w of site.statement.words) w.p = await photo(w.photo);
+  for (const w of site.statement.words) w.p = await heroPhoto(w.photo, w.focus);
   site.about.p = await photo(site.about.photo);
   site.about.p2 = await photo(site.about.photo2);
   for (const g of gallery) g.p = await photo(g.photo);
+  // A photo keeps the same focus everywhere it appears, unless a project overrides it.
+  const focusOf = new Map(gallery.map((g) => [g.photo, g.focus || '']));
   for (const pr of projects) {
     pr.p = await photo(pr.cover);
-    for (const s of pr.steps) s.p = await photo(s.image);
+    pr.focus = pr.coverFocus || focusOf.get(pr.cover) || '';
+    for (const s of pr.steps) {
+      s.p = await photo(s.image);
+      s.focus = s.focus || focusOf.get(s.image) || '';
+    }
   }
 
   // Media and CVs are copied as they are.
@@ -136,8 +192,7 @@ async function main() {
     GITHUB: esc(site.links.github),
     CV_ENG: esc(site.links.cvEngineering),
     CV_TRAIN: esc(site.links.cvTraining),
-    YEAR_FROM: site.intro.from,
-    YEAR_TO: site.intro.to,
+    YEARS: renderYears(site.intro.from, site.intro.to),
     NAME_UPPER: esc(site.name.toUpperCase()),
     STATEMENT: renderStatement(site.statement),
     STATS: site.stats.map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.value)}</a>` : esc(s.value)}</dd></div>`).join(''),
@@ -162,8 +217,6 @@ async function main() {
   console.log(`Built ${projects.length} projects, ${gallery.length} gallery items, ${photoCache.size} photos.`);
 }
 
-const FEATURED = 6;
-
 function renderSkill(k) {
   const key = k.icon ? 'si' + k.icon[0].toUpperCase() + k.icon.slice(1) : '';
   const ic = key && icons[key];
@@ -176,22 +229,41 @@ function renderMarquee(items) {
   return `<div class="mq"><div class="mq-track"><div class="mq-run">${run}</div><div class="mq-run" aria-hidden="true">${run}</div></div></div>`;
 }
 
+// The year counter: digits that never change stay put, the rest roll like an odometer.
+function renderYears(from, to) {
+  const years = Array.from({ length: Math.max(1, to - from + 1) }, (_, i) => String(from + i));
+  let same = 0;
+  while (same < years[0].length - 1 && years.every((y) => y[same] === years[0][same])) same++;
+  return `<span>${years[0].slice(0, same)}</span><span class="roll"><span class="reel">${years.map((y) => `<i>${y.slice(same)}</i>`).join('')}</span></span>`;
+}
+
 function renderStatement(st) {
   const words = st.words.map((w, i) => `<span class="word${i === 0 ? ' on' : ''}">${esc(w.word)}</span>`).join('');
-  const band = st.words.map((w, i) => `<span class="slide${i === 0 ? ' on' : ''}"><span class="film">${pic(w.p, 'm', w.word, 'media', w.focus, i > 0)}</span></span>`).join('');
+  const sizes = '(min-aspect-ratio: 5/4) and (min-width: 640px) 52vw, 94vw';
+  const slides = st.words.map((w, i) => {
+    const mid = w.p.files[Math.min(1, w.p.files.length - 1)];
+    return `<span class="slide${i === 0 ? ' on' : ''}"><img srcset="${w.p.files.map((f) => `${f.file} ${f.width}w`).join(', ')}" sizes="${sizes}" src="${mid.file}" width="${w.p.w}" height="${w.p.h}" alt="" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`;
+  }).join('');
   return `
-  <h1 class="statement" aria-label="${esc([...st.before, st.lead, st.words[0].word, st.after].join(' '))}">
+  <h1 class="statement" style="--lines:${st.before.length + 2}" aria-label="${esc([...st.before, st.lead, st.words[0].word, st.after].join(' '))}">
     ${st.before.map((l) => `<span class="ln"><span>${esc(l)}</span></span>`).join('')}
-    <span class="ln"><span>${esc(st.lead)} <span class="rot" aria-hidden="true"><span class="sizer">${esc(st.words.reduce((a, b) => (b.word.length > a.length ? b.word : a), ''))}</span>${words}</span></span></span>
-    <span class="band" aria-hidden="true">${band}</span>
+    <span class="ln"><span>${esc(st.lead)} <span class="rot" aria-hidden="true">${words}</span></span></span>
+    <span class="band" aria-hidden="true">${slides}</span>
     <span class="ln"><span>${esc(st.after)}</span></span>
   </h1>`;
 }
 
+// The collage in "The Work". Photos keep their own shape, so nothing important is
+// cut off. Each one goes to the shortest column, then columns repeat to fill the drift.
 function renderMosaic(gallery) {
-  const cols = [[], [], []];
-  gallery.forEach((g, i) => cols[i % 3].push(g));
-  return cols.map((c, ci) => `<div class="mcol" data-speed="${[1, 1.6, 1.25][ci]}">${[...c, ...c].slice(0, 8).map((g) => `<span class="mtile film">${pic(g.p, 's', '', 'media', g.focus)}</span>`).join('')}</div>`).join('');
+  const speeds = [1, 1.6, 1.25, 1.45];
+  const shape = (g) => Math.max(0.75, g.p.w / g.p.h);
+  const cols = speeds.map(() => ({ items: [], height: 0 }));
+  for (const g of gallery.filter((x) => x.mosaic !== false)) {
+    const c = cols.reduce((a, b) => (b.height < a.height ? b : a));
+    c.items.push(g); c.height += 1 / shape(g);
+  }
+  return cols.map((c, ci) => `<div class="mcol" data-speed="${speeds[ci]}">${[...c.items, ...c.items].slice(0, 9).map((g) => `<span class="mtile film" style="--r:${shape(g).toFixed(3)}">${pic(g.p, 's', '', 'media', g.focus)}</span>`).join('')}</div>`).join('');
 }
 
 function renderFilters(projects) {
@@ -206,7 +278,7 @@ function statCard(stat) {
 
 function renderRow(p, i, n, extra) {
   const first = p.steps.find((s) => s.stat);
-  const thumb = p.p ? `<span class="film">${pic(p.p, 's', '', 'media')}</span>` : (first ? statCard(first.stat) : '');
+  const thumb = p.p ? `<span class="film">${pic(p.p, 's', '', 'media', p.focus)}</span>` : (first ? statCard(first.stat) : '');
   return `
   <a class="row${extra ? ' extra' : ''}" href="#${esc(p.slug)}" data-cat="${esc(p.category || '')}">
     <span class="num">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>
@@ -217,20 +289,29 @@ function renderRow(p, i, n, extra) {
   </a>`;
 }
 
+// The picture for one project step. Very tall photos and clips are shown whole,
+// on a soft backdrop made from the same photo, instead of being cut down to a strip.
+function stepMedia(s, lazy = true) {
+  if (!s.p) return s.stat ? statCard(s.stat) : '';
+  const cut = s.image.includes('cutout') ? ' cut' : '';
+  const main = s.video
+    ? `<video class="media" src="${esc(s.video)}" poster="${s.p.m}" muted loop playsinline autoplay preload="none" aria-label="${esc(s.alt)}"></video>`
+    : pic(s.p, 'm', s.alt, `media${cut}`, s.focus, lazy, '(max-width: 860px) 94vw, 62vw');
+  if (cut || s.p.w / s.p.h >= 0.6) return main;
+  return `<span class="whole">${pic(s.p, 's', '', 'back', '', lazy)}${main}</span>`;
+}
+
 function renderProject(p, i, all) {
   const next = all[(i + 1) % all.length];
   const meta = [['Role', p.role], ['When', p.when], ['Stack', p.stack], ['Status', p.status]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  const media = (s, lazy) => s.video
-    ? `<video class="media" src="${esc(s.video)}" poster="${s.p.m}" muted loop playsinline autoplay preload="none" aria-label="${esc(s.alt)}"></video>`
-    : null;
-  const layers = p.steps.map((s, j) => `<div class="layer${j === 0 ? ' on' : ''}">${media(s) || ''}${s.video ? '' : s.p ? pic(s.p, 'm', s.alt, `media${s.image.includes('cutout') ? ' cut' : ''}`, '', j > 0) : s.stat ? statCard(s.stat) : ''}</div>`).join('');
+  const layers = p.steps.map((s, j) => `<div class="layer${j === 0 ? ' on' : ''}">${stepMedia(s, j > 0)}</div>`).join('');
   const steps = p.steps.map((s, j) => `
     <section class="step${j === 0 ? ' on' : ''}" data-j="${j}">
       <span class="sn">${String(j + 1).padStart(2, '0')}</span>
       <h3>${esc(s.title)}</h3>
       ${s.text.map((t) => `<p>${esc(t)}</p>`).join('')}
-      <div class="mob">${media(s) || ''}${s.video ? '' : s.p ? pic(s.p, 'm', s.alt, `media${s.image.includes('cutout') ? ' cut' : ''}`) : s.stat ? statCard(s.stat) : ''}</div>
+      <div class="mob">${stepMedia(s)}</div>
     </section>`).join('');
   const links = p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">+ ${esc(l.label)}</a>`).join('');
   return `
@@ -262,7 +343,7 @@ function renderAbout(a) {
       <h2 class="ahl">${a.headline.map((l) => `<span class="ln"><span>${esc(l)}</span></span>`).join('')}</h2>
     </div>
     <div class="agrid">
-      <figure class="aphoto">${pic(a.p, 'm', 'Zachary Odhiambo', 'media', '50% 20%', false)}</figure>
+      <figure class="aphoto">${pic(a.p, 'm', 'Zachary Odhiambo', 'media', '50% 20%', false, '(max-width: 860px) 94vw, 40vw')}</figure>
       <div class="abio">
         ${a.bio.map((b) => `<p>${esc(b)}</p>`).join('')}
         <ul class="skills">${a.skills.map((s) => `<li>+ ${esc(s)}</li>`).join('')}</ul>
@@ -280,7 +361,7 @@ function renderAbout(a) {
       <p class="label">Recognition</p>
       <ul class="rows rec">${a.recognition.map((w) => `<li><span class="o">${esc(w.title)}</span><span class="w">${esc(w.year)}</span></li>`).join('')}</ul>
     </div>
-    ${a.p2 ? `<figure class="aphoto2">${pic(a.p2, 'l', 'At Microsoft, Nairobi', 'media', '30% 40%')}</figure>` : ''}
+    ${a.p2 ? `<figure class="aphoto2">${pic(a.p2, 'l', 'At Microsoft, Nairobi', 'media', '30% 40%', true, '94vw')}</figure>` : ''}
   </section>`;
 }
 

@@ -6,7 +6,7 @@
     "place": "Hillcrest Secondary School, Nakuru",
     "story": "A solar water-purification system that removes salt and excess fluoride, built for a school in Nakuru.",
     "note": "IEEE DeKUT humanitarian project with EPICS in IEEE, 2025. I sat on the technical committee.",
-    "focus": "50% 30%"
+    "focus": "50% 20%"
   },
   {
     "photo": "buddy-standby",
@@ -15,7 +15,7 @@
     "place": "DeKUT, Nyeri",
     "story": "Buddy on standby: a voice-first learning companion for CBC Junior Secondary, on a handheld about half the size of a phone.",
     "note": "Solo project. Version 1 MVP.",
-    "focus": "50% 45%"
+    "focus": "50% 36%"
   },
   {
     "photo": "hubiquitous-cohort",
@@ -34,7 +34,8 @@
     "place": "Mt Kenya Innovation Hub",
     "story": "Parts coming off the printer bed. The makerspace exists so builders leave with presentable MVPs, not breadboards.",
     "note": "",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "mosaic": false
   },
   {
     "photo": "talk-green-labs",
@@ -79,7 +80,7 @@
     "place": "Kenya",
     "story": "Suited up beside a ground-mounted array on one of IEEE DeKUT’s humanitarian solar projects.",
     "note": "",
-    "focus": "50% 35%"
+    "focus": "50% 28%"
   },
   {
     "photo": "pinca-y",
@@ -115,7 +116,8 @@
     "place": "Kenya",
     "story": "Away from the desk: painting, boxing, trips to the coast and the odd quad ride.",
     "note": "",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "mosaic": false
   },
   {
     "photo": "js-ai-nairobi",
@@ -133,7 +135,7 @@
     "place": "Hillcrest Secondary School, Nakuru",
     "story": "On site for the solar water-purification project.",
     "note": "",
-    "focus": "50% 30%"
+    "focus": "50% 14%"
   },
   {
     "photo": "microsoft",
@@ -224,7 +226,8 @@
     "place": "Nairobi",
     "story": "In the audience, taking notes.",
     "note": "",
-    "focus": "55% 30%"
+    "focus": "55% 30%",
+    "mosaic": false
   },
   {
     "photo": "drone-neo2",
@@ -233,7 +236,8 @@
     "place": "Kenya",
     "story": "A DJI Neo 2 Fly More kit, unboxed.",
     "note": "",
-    "focus": "60% 55%"
+    "focus": "60% 55%",
+    "mosaic": false
   },
   {
     "photo": "about-laptop",
@@ -242,7 +246,8 @@
     "place": "Nairobi",
     "story": "Working between sessions at IEEE IMAS 2025.",
     "note": "",
-    "focus": "55% 35%"
+    "focus": "55% 35%",
+    "mosaic": false
   },
   {
     "photo": "buddy-on",
@@ -251,7 +256,8 @@
     "place": "DeKUT, Nyeri",
     "story": "Buddy awake and ready for a question.",
     "note": "",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "mosaic": false
   },
   {
     "photo": "prusa-build-2",
@@ -260,7 +266,8 @@
     "place": "Mt Kenya Innovation Hub",
     "story": "Another printer coming together for the Hub’s makerspace.",
     "note": "",
-    "focus": "50% 45%"
+    "focus": "50% 20%",
+    "mosaic": false
   },
   {
     "photo": "portrait-formal",
@@ -269,6 +276,7 @@
     "place": "Nairobi",
     "story": "Dressed for the evening session.",
     "note": "",
-    "focus": "50% 30%"
+    "focus": "50% 6%",
+    "mosaic": false
   }
 ]

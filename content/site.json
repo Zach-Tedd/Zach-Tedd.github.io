@@ -12,7 +12,7 @@
   },
   "intro": {
     "from": 2023,
-    "to": 2026
+    "to": 2027
   },
   "statement": {
     "before": [
@@ -24,28 +24,28 @@
     "words": [
       {
         "word": "devices",
-        "photo": "buddy-standby",
-        "focus": "50% 40%"
+        "photo": "buddy-in-hand",
+        "focus": "50% 50%"
       },
       {
         "word": "lessons",
-        "photo": "talk-green-labs",
-        "focus": "42% 35%"
+        "photo": "iot-training",
+        "focus": "50% 60%"
       },
       {
         "word": "makerspaces",
-        "photo": "printer-a1",
-        "focus": "50% 45%"
+        "photo": "prusa-build",
+        "focus": "50% 35%"
       },
       {
         "word": "installations",
         "photo": "solar-roof",
-        "focus": "55% 70%"
+        "focus": "50% 100%"
       },
       {
         "word": "communities",
         "photo": "hubiquitous-cohort",
-        "focus": "50% 45%"
+        "focus": "50% 50%"
       }
     ]
   },

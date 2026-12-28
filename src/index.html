@@ -13,11 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,800&family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+<noscript><style>.intro { display: none; }</style></noscript>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true" data-to="{{YEAR_TO}}">
-  <p class="iname">{{NAME_UPPER}}</p>
-  <div class="iyears"><span class="iyr" id="iyr">{{YEAR_FROM}}</span><span class="iline"><i></i></span></div>
+<div class="intro" id="intro">
+  <p class="iname" aria-hidden="true">{{NAME_UPPER}}</p>
+  <div class="iyears" aria-hidden="true"><span class="iyr">{{YEARS}}</span><span class="iline"><i></i></span></div>
   <button class="iskip" type="button">Skip</button>
 </div>
 
@@ -92,7 +93,7 @@
       <a href="{{LINKEDIN}}" target="_blank" rel="noopener">+ LinkedIn</a>
       <a href="{{GITHUB}}" target="_blank" rel="noopener">+ GitHub</a>
     </div>
-    <p class="fbase"><span>{{NAME}} {{YEAR}}</span><span>{{PLACE}}</span></p>
+    <p class="fbase"><span>{{NAME}} <span data-year>{{YEAR}}</span></span><span>{{PLACE}}</span></p>
   </footer>
 </main>
 

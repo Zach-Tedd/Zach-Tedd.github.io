@@ -2,10 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = {
-    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
-  };
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const hasGsap = typeof window.gsap !== 'undefined';
   if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
@@ -112,72 +109,113 @@
     gsap.fromTo(els.filter(Boolean), { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08 });
   }
 
-  /* ---------- Intro (once per visit, skippable, under 2.5 s) ---------- */
+  /* ---------- Statement: word and photo change together ---------- */
+  const words = $$('.rot .word');
+  const slides = $$('.band .slide');
+  // Done once photo k is downloaded and decoded, so it never pops in half-way through a move.
+  const photoReady = (k) => {
+    const img = slides[k] && $('img', slides[k]);
+    if (!img) return Promise.resolve();
+    img.loading = 'eager';
+    return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  };
+
+  function startStatement() {
+    if (reduced || slides.length < 2 || !slides[0].animate) return;
+    const MOVE = 1100; // one change, in milliseconds
+    const HOLD = 2600; // time to look at each photo
+    const EASE = 'cubic-bezier(.65, 0, .12, 1)';
+    const title = $('.statement');
+    const lead = title.getAttribute('aria-label');
+    let i = 0;
+    let seen = true;
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe($('.hero'));
+    const resting = () => !seen || document.hidden || current !== 'home';
+    const run = (el, from, to) => el.animate([from, to], { duration: MOVE, easing: EASE, fill: 'both' });
+
+    // The new photo is uncovered from below while the old one drifts up and dims.
+    async function change(n) {
+      const old = i;
+      const oldPhoto = $('img', slides[old]), newPhoto = $('img', slides[n]);
+      words[n].classList.add('on');
+      slides[n].classList.add('on', 'top');
+      const moves = [
+        run(words[old], { transform: 'none' }, { transform: 'translateY(-125%)' }),
+        run(words[n], { transform: 'translateY(125%)' }, { transform: 'none' }),
+        run(oldPhoto, { transform: 'none', opacity: 1 }, { transform: 'translateY(-16%)', opacity: 0.6 }),
+        run(slides[n], { transform: 'translateY(101%)' }, { transform: 'none' }),
+        run(newPhoto, { transform: 'translateY(-62%) scale(1.08)' }, { transform: 'none' })
+      ];
+      await Promise.all(moves.map((m) => m.finished)).catch(() => {});
+      // Hide the old pair first, then release the animations: nothing travels back.
+      words[old].classList.remove('on');
+      slides[old].classList.remove('on');
+      slides[n].classList.remove('top');
+      moves.forEach((m) => m.cancel());
+      i = n;
+      title.setAttribute('aria-label', lead.replace(words[0].textContent, words[n].textContent));
+    }
+
+    (async () => {
+      await wait(900); // let the opening settle first
+      for (;;) {
+        const n = (i + 1) % slides.length;
+        const loaded = photoReady(n);
+        await wait(HOLD);
+        await loaded;
+        while (resting()) await wait(300);
+        await change(n);
+      }
+    })();
+  }
+
+  /* ---------- Intro: the name, then the years roll by ----------
+     Plays on every fresh visit to the home page; links straight to a project skip it.
+     Change the pace here (milliseconds). The years come from content/site.json. */
+  const PACE = { name: 800, firstYear: 550, eachYear: 650, lastYear: 800 };
   const intro = $('#intro');
-  const yr = $('#iyr');
   const heroIn = () => {
+    startStatement();
     if (!hasGsap || reduced) return;
-    gsap.fromTo('.hero .ln > span', { yPercent: 105 }, { yPercent: 0, duration: 1.05, ease: 'expo.out', stagger: 0.09 });
-    gsap.fromTo('.hero .band', { clipPath: 'inset(100% 0 0 0 round 18px)' }, { clipPath: 'inset(0% 0 0 0 round 18px)', duration: 1.1, ease: 'expo.out', delay: 0.18 });
-    gsap.fromTo('.stats .stat', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, delay: 0.35 });
+    gsap.fromTo('.hero .ln > span', { yPercent: 105 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09, delay: 0.25, clearProps: 'transform' });
+    gsap.fromTo('.hero .band', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', delay: 0.35, clearProps: 'clipPath' });
+    gsap.fromTo('.stats .stat', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.6, clearProps: 'transform,opacity' });
   };
   let introDone = false;
   const endIntro = () => {
     if (introDone) return;
     introDone = true;
-    store.set('zo-intro', '1');
     intro.classList.add('out');
+    lenis && lenis.start();
     heroIn();
-    setTimeout(() => intro.remove(), 650);
+    setTimeout(() => intro.remove(), 1000);
   };
-  if (reduced || store.get('zo-intro') || location.hash.length > 1) {
+  if (reduced || !['', '#', '#home'].includes(location.hash)) {
     intro.remove();
     introDone = true;
     heroIn();
   } else {
     lenis && lenis.stop();
-    const from = +yr.textContent, to = +intro.dataset.to || new Date().getFullYear();
-    requestAnimationFrame(() => intro.classList.add('on'));
-    setTimeout(() => {
+    const reel = $('.reel', intro);
+    const steps = reel.children.length - 1;
+    intro.style.setProperty('--count', PACE.firstYear + steps * PACE.eachYear + 'ms');
+    intro.addEventListener('click', endIntro);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') endIntro(); });
+    (async () => {
+      const firstPhoto = photoReady(0);
+      await Promise.race([document.fonts ? document.fonts.ready : 0, wait(800)]);
+      intro.classList.add('on');
+      await wait(PACE.name);
       intro.classList.add('white');
-      const steps = Math.max(1, to - from);
-      let k = 0;
-      const t = setInterval(() => { k++; yr.textContent = from + k; if (k >= steps) clearInterval(t); }, 1000 / steps);
-    }, 650);
-    setTimeout(() => { endIntro(); lenis && lenis.start(); }, 1900);
-    intro.addEventListener('click', () => { endIntro(); lenis && lenis.start(); });
-  }
-
-  /* ---------- Statement: word and photo change together ---------- */
-  {
-    const words = $$('.rot .word');
-    const slides = $$('.band .slide');
-    let i = 0;
-    let visible = true;
-    // Size the slot to the widest word so no word is ever cut off.
-    const rot = $('.rot');
-    const fitRot = () => {
-      if (!rot) return;
-      rot.style.width = Math.ceil(Math.max(...words.map((w) => w.scrollWidth))) + 'px';
-    };
-    fitRot();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRot);
-    addEventListener('resize', fitRot);
-    const hero = $('.hero');
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
-    const preload = (k) => { const img = $('img', slides[k]); if (img) img.loading = 'eager'; };
-    preload(1 % slides.length);
-    setInterval(() => {
-      if (!visible || document.hidden || reduced || slides.length < 2 || current !== 'home') return;
-      const n = (i + 1) % slides.length;
-      [words[i], slides[i]].forEach((el) => { el.classList.remove('on'); el.classList.add('out'); });
-      [words[n], slides[n]].forEach((el) => { el.classList.remove('out'); el.style.transition = 'none'; el.classList.remove('on'); void el.offsetWidth; el.style.transition = ''; el.classList.add('on'); });
-      const old = i;
-      setTimeout(() => { words[old].classList.remove('out'); slides[old].classList.remove('out'); }, 650);
-      i = n;
-      preload((n + 1) % slides.length);
-      $('.statement').setAttribute('aria-label', $('.statement').getAttribute('aria-label').replace(/I build \S+/, 'I build ' + words[n].textContent));
-    }, 2400);
+      await wait(PACE.firstYear);
+      for (let k = 1; k <= steps && !introDone; k++) {
+        reel.style.transform = `translateY(${-k}em)`;
+        await wait(PACE.eachYear);
+      }
+      await wait(PACE.lastYear);
+      await Promise.race([firstPhoto, wait(1500)]); // on slow data, give the first photo a moment
+      endIntro();
+    })();
   }
 
   /* ---------- In the field: endless grid, centre tile in focus ---------- */
@@ -497,11 +535,20 @@
       scrollTrigger: { trigger: '.work', start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true }
     });
     const narrow = () => innerWidth < 700;
-    tl.to('.mosaic', { width: () => innerWidth * (innerWidth < 700 ? 0.9 : 0.86), height: () => innerHeight * 0.78, borderRadius: 16, ease: 'power1.inOut', duration: 1 }, 0)
+    tl.fromTo('.mosaic', { scale: () => (narrow() ? 0.2 : 0.14) }, { scale: 1, ease: 'power1.inOut', duration: 1 }, 0)
       .to('.wthe', { x: () => (narrow() ? 0 : -innerWidth * 0.55), y: () => (narrow() ? -innerHeight * 0.55 : 0), ease: 'power1.in', duration: 0.8 }, 0)
       .to('.wwork', { x: () => (narrow() ? 0 : innerWidth * 0.55), y: () => (narrow() ? innerHeight * 0.55 : 0), ease: 'power1.in', duration: 0.8 }, 0);
+    // Columns drift at different speeds, and each one comes to rest with a whole photo at the top.
     $$('.mcol').forEach((c) => {
-      tl.to(c, { yPercent: -18 * +c.dataset.speed, ease: 'none', duration: 1 }, 0);
+      const rest = () => {
+        const tiles = $$('.mtile', c);
+        const last = tiles[tiles.length - 1];
+        const end = last.offsetTop + last.offsetHeight;
+        const drift = end * 0.18 * +c.dataset.speed;
+        const stops = tiles.map((t) => t.offsetTop).filter((y) => y + $('.mosaic').offsetHeight <= end);
+        return -stops.reduce((a, b) => (Math.abs(b - drift) < Math.abs(a - drift) ? b : a), 0);
+      };
+      tl.to(c, { y: rest, ease: 'none', duration: 1 }, 0);
     });
   }
 
@@ -546,6 +593,9 @@
     catch (e) { b.textContent = 'Select the address to copy'; }
     setTimeout(() => { b.textContent = 'Copy'; }, 1800);
   }));
+
+  /* ---------- Footer year: always the current one ---------- */
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   /* ---------- First route ---------- */
   if (location.hash.length > 1) {

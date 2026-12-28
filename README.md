@@ -17,6 +17,7 @@ npx serve dist         # open http://localhost:3000
 3. Fill the frontmatter (title, summary, role, when, stack, status, cover, links).
 4. Write each step as a `## Heading` with text under it, plus either:
    - an image: `![Alt text](eco-node)` (file name without extension), or
+   - an image with a focus, if the crop cuts something off: `![Alt text](eco-node "50% 20%")`, or
    - a figure: `> 92.3% | precision, up from 85.4%`
 5. Commit and push. The site rebuilds itself.
 
@@ -24,13 +25,26 @@ npx serve dist         # open http://localhost:3000
 
 Put the photo in `photos/`, then add an entry to `content/gallery.json` (photo, title, line, place, story, note, focus). For a clip, also put the `.mp4` in `media/` and add `"video": "name"`. Order in the file is the order in the grid.
 
+Two optional settings:
+
+- `"focus": "50% 20%"` says which part of the photo to keep when it is cropped (left-right, then top-bottom). Lower the second number if heads are cut off. The same focus is used on the project pages.
+- `"mosaic": false` keeps a photo out of the collage in "The Work". Use it for photos that are hard to read when small.
+
+## Change the rotating words on the home page
+
+Edit `statement.words` in `content/site.json`. Each word has its own photo and focus. The photo is always shown at 3:2, on phones and laptops, so landscape photos at least 1300 px wide work best.
+
+## Change the opening years
+
+Edit `intro` in `content/site.json` (`from`, `to`). The pace is set in milliseconds by `PACE` in `src/app.js`. The intro plays on every fresh visit to the home page; links straight to a project skip it.
+
 ## Change text, stats or experience
 
 Edit `content/site.json`.
 
 ## Photo look
 
-Thumbnails get a mild dark film fade (the `--film` value in `src/styles.css`). Opened photos show clean and natural, and the background takes the photo's own colour.
+Thumbnails get a mild dark film fade (the `--film` value in `src/styles.css`; the home-page photos have the same recipe baked in by `FILM` in `scripts/build.mjs`). Opened photos show clean and natural, and the background takes the photo's own colour.
 
 ## First deploy
 
