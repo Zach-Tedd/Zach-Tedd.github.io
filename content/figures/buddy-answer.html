@@ -1,0 +1,20 @@
+<!-- The question and answer come from Buddy's own Grade 7 Science notes. -->
+<style>
+.fig-buddy-answer { background: radial-gradient(110% 90% at 20% 0%, #ffe46b, #ffc928 55%, #f7a90c); color: #2b1c00; }
+.ba-dev { position: absolute; left: calc(var(--u) * 3); bottom: -5cqh; height: 82cqh; max-width: calc(var(--u) * 48); object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(120 70 0 / .3)); }
+.ba-talk { position: absolute; right: calc(var(--u) * 4.5); top: 0; bottom: 0; width: calc(var(--u) * 48); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 2.8); font: 500 clamp(14px, calc(var(--u) * 3.1), 25px)/1.22 var(--sans); }
+.ba-talk div { margin: 0; padding: calc(var(--u) * 3) calc(var(--u) * 3.4); border-radius: calc(var(--u) * 3.6); background: #fff; box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 3) rgb(120 70 0 / .18); animation: ba-pop .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.ba-talk div small { display: block; margin-bottom: calc(var(--u) * 1.1); font-size: .72em; font-weight: 600; opacity: .55; }
+.ba-talk .q { align-self: flex-end; background: #2b1c00; color: #fff; border-bottom-right-radius: calc(var(--u) * .8); animation-delay: .5s; }
+.ba-talk .a { border-bottom-left-radius: calc(var(--u) * .8); animation-delay: 2.7s; }
+.ba-wave { display: flex; align-items: center; gap: calc(var(--u) * .9); height: calc(var(--u) * 6); padding-left: calc(var(--u) * 1); }
+.ba-wave i { width: calc(var(--u) * .95); height: 100%; border-radius: 9px; background: #2b1c00; transform: scaleY(.25); animation: ba-hum 1.1s calc(var(--i) * 90ms) ease-in-out infinite; }
+@keyframes ba-pop { from { transform: scale(.7) translateY(16px); opacity: 0; } }
+@keyframes ba-hum { 50% { transform: scaleY(1); } }
+</style>
+<img class="ba-dev" {{photo:buddy-cutout}} alt="">
+<div class="ba-talk">
+  <div class="q"><small>Learner</small>After evaporation, where does the water go?</div>
+  <span class="ba-wave"><i style="--i:0"></i><i style="--i:3"></i><i style="--i:1"></i><i style="--i:5"></i><i style="--i:2"></i><i style="--i:6"></i><i style="--i:4"></i><i style="--i:1"></i><i style="--i:3"></i></span>
+  <div class="a"><small>Buddy</small>Into the air as vapour. Which method gives you pure water from salty water?</div>
+</div>

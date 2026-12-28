@@ -25,7 +25,7 @@ A DFRobot UNIHIKER K10 handheld, about half the size of a phone. Learners ask ou
 ## How it answers
 Curriculum files per subject (Science, Kiswahili, AI literacy) keep answers on the syllabus. Replies stay under 100 words and end with a follow-up question.
 
-![Buddy](buddy-cutout)
+!figure[A learner asks where the water goes after evaporation. Buddy answers and asks a follow-up question](buddy-answer)
 
 ## What’s next
 A teacher profile for progress and assignments, photo-a-textbook explanations, and a CBC career-pathway compass.

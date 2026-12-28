@@ -37,4 +37,6 @@ A weekly report of what I planned, what got done and what moved. The screen show
 ## Built to last
 Offline-first, with the data kept on the phone. Pure logic in a tested core, an append-only change log with undo, and JSON backup with validation. CI runs typecheck, tests and the Pages deploy.
 
+![The Zach OS test run on a laptop, with the app on a phone beside it](zach-os-tests)
+
 > 32 | tests passing

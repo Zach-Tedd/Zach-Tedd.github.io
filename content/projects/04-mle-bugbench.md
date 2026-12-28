@@ -6,7 +6,7 @@ role: Sole designer and engineer
 when: 2026
 stack: Python, scikit-learn, LightGBM, pytest, GitHub Actions
 status: Public
-cover: bench-results
+cover: bench-code
 links:
   - label: Repo on GitHub
     href: https://github.com/Zach-Tedd/mle-bugbench
@@ -15,10 +15,14 @@ links:
 ## The question
 Data leakage silently inflates ML results. Do AI coding assistants catch it?
 
+![Task 1 on a laptop: the starter code resamples the data before splitting it](bench-code)
+
 > 6 tasks | covering all 8 leakage types
 
 ## The method
 Each task has a buggy starter, a reference fix, a weighted rubric and an automatic grader. Graders were frozen before the final runs.
+
+!figure[All 48 graded runs by task, model and prompt: 42 leak-free, 6 leaked](bench-runs)
 
 > 48 | graded runs, ChatGPT and Claude
 
@@ -34,5 +38,7 @@ They fixed every leak they could see in the code, and missed the ones that only 
 
 ## Honest grading
 Reading answers that failed but were actually correct, I found and fixed 5 flaws in my own graders, each with a regression test.
+
+![The benchmark’s test run on a laptop, every test passed](bench-tests)
 
 > 68 | tests in CI

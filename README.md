@@ -20,8 +20,20 @@ npx serve dist         # open http://localhost:3000
    - an image with a focus, if the crop cuts something off: `![Alt text](eco-node "50% 20%")`, or
    - a picture shown in full: `![Alt text](eco-node "whole")` puts it on a soft backdrop (tall or wide photos), and `"fit"` puts it on plain grey (charts and drawings), or
    - a short silent clip: `!video[Alt text](eco-run "whole")`, with `media/eco-run.mp4` and a still at `photos/eco-run.jpg`, or
-   - a figure: `> 92.3% | precision, up from 85.4%`
+   - a moving figure: `!figure[Alt text](bench-runs)` shows `content/figures/bench-runs.html`.
+
+   Add `"illustration"` after a picture or figure name for a small tag. Use it for drawn pictures that could be taken for real photos or data.
+
+   Add a number on top of a photo or figure with `> 92.3% | precision, up from 85.4%`. It counts up when it comes into view, starting from the "up from" value if there is one. On its own, the line makes a plain card.
 5. Commit and push. The site rebuilds itself.
+
+## Figures
+
+Each file in `content/figures/` is one `<style>` block plus its markup. Sizes use `calc(var(--u) * 5)`, where `--u` is about 1% of the frame, so a figure fits phones and laptops. Use `<img {{photo:name}} alt="">` for a photo from `photos/`. `{{logo:name}}` shows `photos/logo-name.svg` or `.png` if you add that file.
+
+## Pictures in "The Work"
+
+The collage takes photos from `content/gallery.json` and mixes in the project pictures listed under `collage` in `content/site.json`.
 
 ## Add a photo to "In the field"
 

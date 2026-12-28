@@ -6,16 +6,18 @@ role: "ML: data, fine-tuning, testing"
 when: Mt Kenya Innovation Hub
 stack: ESP32, environmental sensors, ML
 status: Built at Mt Kenya Innovation Hub
-cover: ph-dryer
+cover: dryer-maize
 links: []
 ---
 
 ## The problem
 Drying grain well depends on the crop and the conditions. Get it wrong and the harvest spoils.
 
-![Placeholder](ph-dryer)
+![Two sensor probes in a heap of maize](dryer-maize "illustration")
 
 ## My part
 Data collection from multi-point sensors on an ESP32, model fine-tuning, data-storage integrity, testing and evaluation.
+
+![Three sensor probes in a tray of maize, wired to an ESP32 board](dryer-board "illustration")
 
 > 70%+ | accuracy on drying time and moisture

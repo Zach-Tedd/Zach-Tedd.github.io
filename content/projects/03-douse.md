@@ -16,6 +16,8 @@ links:
 ## The problem
 Conventional fire detection raises too many false alarms and responds too slowly.
 
+![Burnt toast sets off a smoke alarm](douse-toast)
+
 > 92.3% | precision, up from 85.4%
 
 ## Watch it work
@@ -25,6 +27,8 @@ The detection model running live on our first version. A flame goes up, and the 
 
 ## What I built
 I framed the detection problem, trained the CNN with self-supervised learning on optical and thermal data, and wrote the Safe / Warning / Danger decision logic.
+
+!figure[One flame seen two ways, optical and thermal, with the states Safe, Warning and Danger](fire-eyes)
 
 > 93.1% | recall, up from 87.2%
 
@@ -36,9 +40,13 @@ A camera on a motorised, 3D-printed mount, wired to a Raspberry Pi. My co-author
 ## On the edge
 Inference runs on a Raspberry Pi 4. TorchScript and quantisation cut deployment overhead; I evaluated response time on the device.
 
+![A small single-board computer, close up](douse-board "illustration")
+
 > −45% | fine-tuning time
 
 ## The result
 Fewer false alarms and faster, more confident detection.
+
+![Four smoke alarms, three with a red light on and one dark](douse-alarms)
 
 > −25% | false positives

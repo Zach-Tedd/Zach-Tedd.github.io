@@ -54,9 +54,19 @@ async function photo(key) {
   }
   const { data } = await sharp(src).rotate().flatten({ background: '#f3f4f6' })
     .resize(1, 1, { fit: 'cover' }).raw().toBuffer({ resolveWithObject: true });
-  const info = { key, w, h, color: [data[0], data[1], data[2]], ...files };
+  // The foot of the photo sets the shade behind a caption, so it never looks like a black box.
+  const foot = await sharp(await sharp(src).rotate().flatten({ background: '#f3f4f6' }).toBuffer())
+    .extract({ left: 0, top: Math.floor(h * 0.72), width: Math.ceil(w * 0.6), height: Math.floor(h * 0.28) }).resize(1, 1, { fit: 'cover' }).removeAlpha().raw().toBuffer();
+  const info = { key, w, h, color: [data[0], data[1], data[2]], tint: shade([...foot].slice(0, 3)), ...files };
   photoCache.set(key, info);
   return info;
+}
+
+// A dark, slightly richer version of a colour, so white text always reads on it.
+function shade(c) {
+  const top = Math.max(...c, 1), low = Math.min(...c);
+  const k = Math.min(0.42, 84 / top);
+  return c.map((v) => Math.max(0, Math.round((v - low * 0.45 * (v < top ? 1 : 0)) * k)));
 }
 
 // "50% 20%" -> { x: 0.5, y: 0.2 }: which part of a photo to keep when it is cropped.
@@ -107,26 +117,33 @@ async function heroPhoto(key, focus) {
 // To steer a crop, add a focus after the photo: ![alt](photo-key "50% 20%").
 // Two words work in the same place, for photos and clips: "whole" shows all of it
 // on a soft backdrop (tall photos), "fit" shows all of it on plain grey (charts).
+// "illustration" adds a small tag, for drawn pictures that could be taken for real photos or data.
+// A step can also show a moving figure: !figure[alt](name) uses content/figures/name.html.
+// With a photo or a figure, the "> value | label" line becomes a caption on top of it.
 function parseProject(file, raw) {
   const { data, content } = matter(raw);
   const slug = path.basename(file, '.md').replace(/^\d+-/, '');
   const steps = content.split(/^## /m).slice(1).map((block) => {
     const [title, ...rest] = block.split('\n');
-    let image = null, alt = '', stat = null, video = null, focus = '', mode = '';
+    let image = null, alt = '', stat = null, video = null, figure = null, focus = '', mode = '';
     const paras = [];
     for (const line of rest.join('\n').split(/\n\s*\n/)) {
       const t = line.trim();
       if (!t) continue;
       const vid = t.match(/^!video\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
+      const fig = t.match(/^!figure\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
       const img = t.match(/^!\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
       const st = t.match(/^>\s*(.+?)\s*\|\s*(.+)$/);
       if (vid) { alt = vid[1]; image = vid[2]; video = `media/${vid[2]}.mp4`; focus = vid[3] || ''; }
+      else if (fig) { alt = fig[1]; figure = fig[2]; focus = fig[3] || ''; }
       else if (img) { alt = img[1]; image = img[2]; focus = img[3] || ''; }
       else if (st) stat = { value: st[1], label: st[2] };
       else paras.push(t.replace(/\n/g, ' '));
     }
+    const drawn = focus === 'illustration';
+    if (drawn) focus = '';
     if (focus === 'whole' || focus === 'fit') { mode = focus; focus = ''; }
-    return { title: title.trim(), text: paras, image, alt, stat, video, focus, mode };
+    return { title: title.trim(), text: paras, image, alt, stat, video, figure, focus, mode, drawn };
   });
   return { slug, ...data, links: data.links || [], steps };
 }
@@ -138,6 +155,30 @@ const srcset = (p) => [...new Map(Object.entries(SIZES).reverse().map(([k, w]) =
 const pic = (p, size = 's', alt = '', cls = '', focus = '', lazy = true, sizes = '') => p
   ? `<img class="${cls}"${sizes ? ` srcset="${srcset(p)}" sizes="${sizes}"` : ''} src="${p[size]}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${focus ? ` style="object-position:${esc(focus)}"` : ''}>`
   : '';
+
+// A figure is one small HTML file: a <style> block (added to the site's styles once)
+// and markup. Inside it, <img {{photo:key}} alt=""> puts in a photo at the right size,
+// and {{logo:name}} shows photos/logo-name.svg (or .png) if that file exists, else nothing.
+const figures = new Map();
+async function figure(name) {
+  if (!name) return null;
+  if (!figures.has(name)) {
+    const raw = (await fs.readFile(rel('content/figures', `${name}.html`), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
+    const css = [...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).join('\n');
+    let html = raw.replace(/<style>[\s\S]*?<\/style>/g, '').trim();
+    for (const [tag, key] of html.matchAll(/\{\{photo:([\w-]+)\}\}/g)) {
+      const p = await photo(key);
+      html = html.replace(tag, `srcset="${srcset(p)}" sizes="(max-width: 860px) 94vw, 62vw" src="${p.m}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"`);
+    }
+    for (const [tag, who] of html.matchAll(/\{\{logo:([\w-]+)\}\}/g)) {
+      const file = ['.svg', '.png'].map((e) => `logo-${who}${e}`).find((f) => existsSync(rel('photos', f)));
+      if (file) await fs.copyFile(rel('photos', file), path.join(out, 'img', file));
+      html = html.replace(tag, file ? `<img class="flogo" src="img/${file}" alt="">` : '');
+    }
+    figures.set(name, { css, html });
+  }
+  return figures.get(name);
+}
 
 async function main() {
   await fs.rm(out, { recursive: true, force: true });
@@ -157,6 +198,8 @@ async function main() {
   site.about.p = await photo(site.about.photo);
   site.about.p2 = await photo(site.about.photo2);
   for (const g of gallery) g.p = await photo(g.photo);
+  const collage = [];
+  for (const key of site.collage || []) collage.push({ p: await photo(key) });
   // A photo keeps the same focus everywhere it appears, unless a project overrides it.
   const focusOf = new Map(gallery.map((g) => [g.photo, g.focus || '']));
   for (const pr of projects) {
@@ -164,6 +207,7 @@ async function main() {
     pr.focus = pr.coverFocus || focusOf.get(pr.cover) || '';
     for (const s of pr.steps) {
       s.p = await photo(s.image);
+      s.fig = await figure(s.figure);
       s.focus = s.focus || focusOf.get(s.image) || '';
     }
   }
@@ -175,7 +219,8 @@ async function main() {
   await fs.copyFile(rel('node_modules/gsap/dist/gsap.min.js'), path.join(out, 'assets/vendor/gsap.min.js'));
   await fs.copyFile(rel('node_modules/gsap/dist/ScrollTrigger.min.js'), path.join(out, 'assets/vendor/ScrollTrigger.min.js'));
   await fs.copyFile(rel('node_modules/lenis/dist/lenis.min.js'), path.join(out, 'assets/vendor/lenis.min.js'));
-  await fs.copyFile(rel('src/styles.css'), path.join(out, 'assets/styles.css'));
+  const css = await fs.readFile(rel('src/styles.css'), 'utf8');
+  await fs.writeFile(path.join(out, 'assets/styles.css'), [css, ...[...figures].map(([n, f]) => `/* Figure: ${n} */\n${f.css}\n`)].join('\n'));
   await fs.copyFile(rel('src/app.js'), path.join(out, 'assets/app.js'));
   if (existsSync(rel('src/favicon.svg'))) await fs.copyFile(rel('src/favicon.svg'), path.join(out, 'favicon.svg'));
 
@@ -202,7 +247,7 @@ async function main() {
     STATS: site.stats.map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.value)}</a>` : esc(s.value)}</dd></div>`).join(''),
     GALLERY: gallery.map((g, i) => `<button class="tile" data-i="${i}" aria-label="Open photo: ${esc(g.title)}, ${esc(g.line)}"><span class="film">${pic(g.p, 's', '', 'media', g.focus, true, '(max-width: 700px) 240px, 34vw')}</span></button>`).join(''),
     GALLERY_JSON: JSON.stringify(galleryData).replace(/</g, '\\u003c'),
-    MOSAIC: renderMosaic(gallery),
+    MOSAIC: renderMosaic(gallery, collage),
     WORK_LIST: renderFilters(projects) + projects.map((p, i) => renderRow(p, i, projects.length, false)).join(''),
     PROJECT_COUNT: projects.length,
     SKILLS: renderMarquee(skills.map(renderSkill)),
@@ -259,11 +304,13 @@ function renderStatement(st) {
 
 // The collage in "The Work". Photos keep their own shape, so nothing important is
 // cut off. Each one goes to the shortest column, then columns repeat to fill the drift.
-function renderMosaic(gallery) {
+// Pictures listed under "collage" in content/site.json are mixed in, one after every three photos.
+function renderMosaic(gallery, extra) {
   const speeds = [1, 1.6, 1.25, 1.45];
   const shape = (g) => Math.max(0.75, g.p.w / g.p.h);
   const cols = speeds.map(() => ({ items: [], height: 0 }));
-  for (const g of gallery.filter((x) => x.mosaic !== false)) {
+  const photos = gallery.filter((x) => x.mosaic !== false);
+  for (const g of photos.flatMap((x, i) => (i % 3 === 0 && extra[i / 3] ? [x, extra[i / 3]] : [x]))) {
     const c = cols.reduce((a, b) => (b.height < a.height ? b : a));
     c.items.push(g); c.height += 1 / shape(g);
   }
@@ -296,15 +343,19 @@ function renderRow(p, i, n, extra) {
 // The picture for one project step. Very tall photos and clips are shown whole,
 // on a soft backdrop made from the same photo, instead of being cut down to a strip.
 const showWhole = (s) => s.mode === 'whole' || (s.mode !== 'fit' && s.p.w / s.p.h < 0.6);
+// Square pictures, figures and captions get more height on phones.
+const roomy = (s) => Boolean(s.p) && !s.video && s.mode !== 'fit' && s.p.w / s.p.h < 1.1 && s.p.w / s.p.h > 0.9;
 const isTall = (s) => Boolean(s.p) && showWhole(s) && s.p.w / s.p.h < 0.85;
+const caption = (s) => (s.drawn ? '<span class="drawn">Illustration</span>' : '') + (s.stat ? `<span class="over"${s.p ? ` style="--tint:${s.p.tint.join(' ')}"` : ''}><b class="sv">${esc(s.stat.value)}</b><span class="sl">${esc(s.stat.label)}</span></span>` : '');
 function stepMedia(s) {
+  if (s.fig) return `<div class="fig fig-${esc(s.figure)}" role="img" aria-label="${esc(s.alt)}"><div class="fig-in">${s.fig.html}</div></div>${caption(s)}`;
   if (!s.p) return s.stat ? statCard(s.stat) : '';
   const cut = s.image.includes('cutout') ? ' cut' : s.mode === 'fit' ? ' fit' : '';
   const main = s.video
     ? `<video class="media${cut}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ''} data-src="${esc(s.video)}" data-poster="${s.p.m}" muted loop playsinline preload="none" aria-label="${esc(s.alt)}"></video>`
-    : pic(s.p, 'm', s.alt, `media${cut}`, s.focus, true, '(max-width: 860px) 94vw, 62vw');
-  if (cut || !showWhole(s)) return main;
-  return `<span class="whole">${pic(s.p, 's', '', 'back')}${main}</span>`;
+    : pic(s.p, 'm', s.alt, `media${cut}${s.stat ? ' push' : ''}`, s.focus, true, '(max-width: 860px) 94vw, 62vw');
+  if (cut || !showWhole(s)) return main + caption(s);
+  return `<span class="whole">${pic(s.p, 's', '', 'back')}${main}</span>${caption(s)}`;
 }
 
 function renderProject(p, i, all) {
@@ -317,7 +368,7 @@ function renderProject(p, i, all) {
       <span class="sn">${String(j + 1).padStart(2, '0')}</span>
       <h3>${esc(s.title)}</h3>
       ${s.text.map((t) => `<p>${esc(t)}</p>`).join('')}
-      <div class="mob${isTall(s) ? ' tall' : ''}">${stepMedia(s)}</div>
+      <div class="mob${isTall(s) ? ' tall' : s.fig || s.stat || roomy(s) ? ' roomy' : ''}">${stepMedia(s)}</div>
     </section>`).join('');
   const links = p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">+ ${esc(l.label)}</a>`).join('');
   return `

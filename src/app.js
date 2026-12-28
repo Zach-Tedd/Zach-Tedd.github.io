@@ -571,6 +571,35 @@
   const clips = new IntersectionObserver((ens) => ens.forEach((en) => { en.target.inView = en.isIntersecting; syncClip(en.target); }), { rootMargin: '150px 0px' });
   $$('.project video').forEach((v) => { v.muted = true; clips.observe(v); });
 
+  /* ---------- Numbers on pictures count up once, when they come into view ---------- */
+  function countUp(box) {
+    const el = $('.over .sv', box);
+    if (!el || el.done || reduced) return;
+    el.done = true;
+    const text = el.textContent;
+    const m = text.match(/^(\D*)(\d[\d,]*(?:\.\d+)?)(\D*)$/);
+    if (!m) return;
+    const to = parseFloat(m[2].replace(/,/g, ''));
+    const digits = (m[2].split('.')[1] || '').length;
+    const was = (el.nextElementSibling.textContent.match(/up from ([\d.]+)/) || [])[1];
+    const from = was ? parseFloat(was) : 0;
+    if (to < 4) return;
+    const t0 = performance.now() + 250;
+    const frame = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 1400));
+      const v = from + (to - from) * (1 - Math.pow(1 - k, 4));
+      el.textContent = k < 1 ? m[1] + v.toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + m[3] : text;
+      if (k < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  // On phones each picture sits inside its step, so it wakes up when it scrolls into view.
+  const mobs = new IntersectionObserver((ens) => ens.forEach((en) => {
+    en.target.classList.toggle('on', en.isIntersecting);
+    if (en.isIntersecting) countUp(en.target);
+  }), { threshold: 0.35 });
+  $$('.project .mob').forEach((m) => mobs.observe(m));
+
   /* ---------- Project pages: pinned image follows the step in view ---------- */
   $$('.project').forEach((p) => {
     const steps = $$('.step', p);
@@ -584,6 +613,7 @@
           l.classList.toggle('on', k === j);
           const img = $('img', l); if (img && k <= j + 1) img.loading = 'eager';
           const v = $('video', l); if (v) syncClip(v);
+          if (k === j) countUp(l);
         });
       });
     }, { rootMargin: '-45% 0px -45% 0px' });

@@ -23,4 +23,6 @@ Built and demoed on custom IoT-built AGVs (RC cars), with videos for both challe
 ## Why it stopped
 No partner to build at full scale, built-in vehicle tech was spreading, and drivers resisted losing control. Market timing and user acceptance matter as much as the tech.
 
+![A matatu stopped at a barrier](governor-stop)
+
 > Stopped | lesson learned

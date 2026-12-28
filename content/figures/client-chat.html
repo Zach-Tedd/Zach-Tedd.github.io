@@ -1,0 +1,32 @@
+<!-- A sample conversation, to show what the assistant does. -->
+<style>
+.fig-client-chat { background: radial-gradient(120% 90% at 15% 0%, #27d3bd, #07a596 50%, #04776f); color: #06302d; }
+.fig-client-chat .fig-in { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 4); padding: calc(var(--u) * 4) calc(var(--u) * 4) var(--foot); }
+.cc-card { flex: none; width: calc(var(--u) * 60); background: #f3fffc; border-radius: calc(var(--u) * 4); box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 7) rgb(0 50 45 / .32); overflow: hidden; }
+.cc-top { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--u) * 2.6) calc(var(--u) * 3); background: #fff; border-bottom: 1px solid #d3efea; font: 600 clamp(12px, calc(var(--u) * 2.5), 19px)/1 var(--sans); }
+.cc-top span { font-weight: 500; font-size: .8em; color: #5a8a84; }
+.cc-body { display: grid; gap: calc(var(--u) * 1.9); padding: calc(var(--u) * 3); font: 500 clamp(11.5px, calc(var(--u) * 2.4), 18px)/1.3 var(--sans); }
+.cc-body div { margin: 0; max-width: 86%; padding: calc(var(--u) * 1.8) calc(var(--u) * 2.4); border-radius: calc(var(--u) * 2.8); background: #fff; border-bottom-left-radius: calc(var(--u) * .6); box-shadow: 0 1px 2px rgb(0 60 55 / .12); transform-origin: 0 100%; animation: cc-pop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.cc-body div.bot { justify-self: end; background: #0a8f83; color: #fff; border-radius: calc(var(--u) * 2.8); border-bottom-right-radius: calc(var(--u) * .6); transform-origin: 100% 100%; }
+.cc-body div:nth-child(1) { animation-delay: .5s; } .cc-body div:nth-child(2) { animation-delay: 1.7s; } .cc-body div:nth-child(3) { animation-delay: 3.1s; } .cc-body div:nth-child(4) { animation-delay: 4.3s; }
+.cc-flow { flex: 0 0 auto; display: grid; justify-items: center; color: #fff; font: 600 clamp(12px, calc(var(--u) * 2.6), 20px)/1.15 var(--sans); text-align: center; }
+.cc-flow b { font-weight: 600; padding: calc(var(--u) * 1.7) calc(var(--u) * 2.6); border-radius: 99px; background: rgb(255 255 255 / .18); }
+.cc-flow b.hot { background: #fff; color: #06655e; }
+.cc-flow .two { display: grid; gap: calc(var(--u) * 1.2); }
+.cc-flow i { position: relative; width: 2px; height: calc(var(--u) * 5.4); background: rgb(255 255 255 / .45); overflow: visible; }
+.cc-flow i::after { content: ""; position: absolute; left: -4px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ffd23f; animation: cc-go 1.5s ease-in-out infinite; }
+.cc-flow i:nth-of-type(2)::after { animation-delay: .35s; }
+@keyframes cc-pop { from { transform: scale(.6) translateY(12px); opacity: 0; } }
+@keyframes cc-go { from { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } to { transform: translateY(calc(var(--u) * 5.4)); opacity: 0; } }
+@container (max-width: 480px) { .cc-body { gap: 5px; } .cc-body div { max-width: 92%; padding: 5px 9px; line-height: 1.22; } }
+</style>
+<div class="cc-card">
+  <div class="cc-top">Client enquiry <span>Sample chat</span></div>
+  <div class="cc-body">
+    <div>Hi, can ERPNext handle stock for a small shop?</div>
+    <div class="bot">Yes. It covers stock, sales and accounts in one place. How many people will use it?</div>
+    <div>Four of us.</div>
+    <div class="bot">Thanks. I’ll pass this to the team so they can call you.</div>
+  </div>
+</div>
+<div class="cc-flow"><span class="two"><b>WhatsApp</b><b>Telegram</b></span><i></i><b class="hot">n8n</b><i></i><b>LLM on<br>Cloudflare</b></div>
