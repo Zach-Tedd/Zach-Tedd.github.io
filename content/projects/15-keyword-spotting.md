@@ -6,16 +6,16 @@ role: Solo
 when: Personal project
 stack: PyTorch, Librosa, WebRTC VAD
 status: Public
-cover: ph-audio
+cover: keyword-experiments
 links:
   - label: Repo on GitHub
     href: https://github.com/Zach-Tedd/keyword-spotting-system
 ---
 
 ## Features first
-16 kHz audio, MFCC against log-Mel features across window and overlap settings.
+16 kHz audio, MFCC against log-Mel features across window and overlap settings: 80 logged experiments.
 
-> 80 | logged feature experiments
+![Heatmap of 80 experiments: the best is log-Mel, 80 ms windows, 25% overlap, at 89.8%](keyword-experiments "fit")
 
 ## The model
 A CNN trained with Adam, cross-entropy and dropout on a ten-command speech dataset.
@@ -25,4 +25,4 @@ A CNN trained with Adam, cross-entropy and dropout on a ten-command speech datas
 ## Live
 Microphone inference with voice-activity detection and CPU/GPU selection.
 
-![Placeholder](ph-audio)
+> 10 | spoken commands, live from the microphone

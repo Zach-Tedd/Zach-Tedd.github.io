@@ -18,6 +18,52 @@
     "focus": "50% 36%"
   },
   {
+    "photo": "ksyp-certificate",
+    "title": "IEEE KSYP Congress",
+    "line": "Certificate of Appreciation, 2026",
+    "place": "Nyeri",
+    "story": "Receiving a Certificate of Appreciation for helping plan and run the IEEE Kenya Students and Young Professionals Congress.",
+    "note": "I sat on the Industry Liaison Committee: partners, speakers and sponsors.",
+    "focus": "70% 30%"
+  },
+  {
+    "photo": "douse-live",
+    "video": "douse-live",
+    "title": "DOUSE",
+    "line": "Live fire detection",
+    "place": "Kenya",
+    "story": "The detection model running live on our first version: a flame goes up and the box locks onto it.",
+    "note": "Published at IEEE PowerAfrica 2025. I’m first author.",
+    "focus": "87% 50%"
+  },
+  {
+    "photo": "hubiquitous-red",
+    "title": "HUBiquitous",
+    "line": "The group at DeKUT",
+    "place": "DeKUT, Nyeri",
+    "story": "HUBiquitous at DeKUT, run with WAZIUP, the DeKUT Innovators Club and the European Union.",
+    "note": "",
+    "focus": "50% 60%"
+  },
+  {
+    "photo": "agv-board",
+    "title": "Smart speed governor",
+    "line": "One of the test vehicles",
+    "place": "Kenya",
+    "story": "One of the small AGVs I built to test our speed governor for the Google Solution Challenge.",
+    "note": "",
+    "focus": "45% 60%"
+  },
+  {
+    "photo": "devfest-talk",
+    "title": "Google DevFest",
+    "line": "Speaking",
+    "place": "Mt Kenya region",
+    "story": "Giving a talk at Google DevFest in the Mt Kenya region.",
+    "note": "",
+    "focus": "50% 40%"
+  },
+  {
     "photo": "hubiquitous-cohort",
     "title": "HUBiquitous",
     "line": "Training cohort",
@@ -25,6 +71,15 @@
     "story": "One of the cohorts from HUBiquitous, the WAZIUP programme where I went from trainee to Training Programme Lead.",
     "note": "200+ students trained in IoT, ML, computer vision and data.",
     "focus": "50% 50%"
+  },
+  {
+    "photo": "shos-visit",
+    "title": "SHOS",
+    "line": "Site visit",
+    "place": "On a farm",
+    "story": "Looking over a farmer’s beehives with my teammates while we tested the Smart Hive Optimization System idea.",
+    "note": "",
+    "focus": "50% 55%"
   },
   {
     "photo": "print-timelapse",
@@ -38,22 +93,22 @@
     "mosaic": false
   },
   {
-    "photo": "talk-green-labs",
+    "photo": "green-labs-demo-day",
     "title": "Jacob’s Ladder Africa",
-    "line": "Green Labs, 2025",
+    "line": "Green Labs demo day, January 2025",
     "place": "Kenya",
-    "story": "Speaking during the Green Labs startup programme, a year of discovery, bootcamps, proof of concept and fieldwork.",
+    "story": "At the Powering Food Systems Innovation Challenge demo day, with the Green Labs programme.",
     "note": "",
-    "focus": "40% 35%"
+    "focus": "50% 16%"
   },
   {
-    "photo": "shos-field",
-    "title": "SHOS",
-    "line": "Smart Hive Optimization System, 2025",
-    "place": "Out in the field",
-    "story": "On the road to meet beekeepers and validate their problems before building. What we heard paused the idea at research stage.",
-    "note": "Lesson: validate with users before you build.",
-    "focus": "40% 40%"
+    "photo": "dsail-drone",
+    "title": "DSAIL",
+    "line": "Drone workshop, October 2024",
+    "place": "Kenya",
+    "story": "Holding a DJI Mavic 2 at DSAIL’s workshop on drone operations and drone-image classification.",
+    "note": "",
+    "focus": "45% 50%"
   },
   {
     "photo": "iot-training",
@@ -74,6 +129,15 @@
     "focus": "55% 70%"
   },
   {
+    "photo": "street-showcase",
+    "title": "Street showcase",
+    "line": "Mt Kenya Hub, 2025",
+    "place": "Kenya",
+    "story": "With our CEO, Savio Wambugu, at the Hub’s street showcase.",
+    "note": "",
+    "focus": "90% 35%"
+  },
+  {
     "photo": "solar-ground",
     "title": "IEEE DeKUT",
     "line": "Solar installation",
@@ -81,6 +145,15 @@
     "story": "Suited up beside a ground-mounted array on one of IEEE DeKUT’s humanitarian solar projects.",
     "note": "",
     "focus": "50% 28%"
+  },
+  {
+    "photo": "ieeextreme-2024",
+    "title": "IEEEXtreme",
+    "line": "Team DeKUT, October 2024",
+    "place": "DeKUT, Nyeri",
+    "story": "Our team for IEEEXtreme, IEEE’s 24-hour programming contest.",
+    "note": "",
+    "focus": "50% 60%"
   },
   {
     "photo": "pinca-y",
@@ -101,6 +174,15 @@
     "focus": "50% 45%"
   },
   {
+    "photo": "hub-interview",
+    "title": "Hub meetup",
+    "line": "Mic on",
+    "place": "Mt Kenya Innovation Hub",
+    "story": "At a meetup where local tech people talked through new trends and how they apply to entrepreneurship.",
+    "note": "",
+    "focus": "52% 30%"
+  },
+  {
     "photo": "ieee-cs-techx",
     "title": "IEEE Computer Society",
     "line": "TechX",
@@ -108,6 +190,15 @@
     "story": "With the IEEE Computer Society DeKUT team, where I serve as Secretary.",
     "note": "",
     "focus": "55% 35%"
+  },
+  {
+    "photo": "cctv-training",
+    "title": "CCTV training",
+    "line": "Learning to install cameras",
+    "place": "Kenya",
+    "story": "A hands-on training on the different types of CCTV cameras and how to install them. I was one of the trainees.",
+    "note": "",
+    "focus": "50% 40%"
   },
   {
     "photo": "off-the-clock",
@@ -118,6 +209,15 @@
     "note": "",
     "focus": "50% 50%",
     "mosaic": false
+  },
+  {
+    "photo": "ieee-sps-gift",
+    "title": "IEEE Signal Processing Society",
+    "line": "Thanking a speaker",
+    "place": "DeKUT, Nyeri",
+    "story": "Handing a gift to one of the speakers at an IEEE conference.",
+    "note": "",
+    "focus": "50% 20%"
   },
   {
     "photo": "js-ai-nairobi",
@@ -138,6 +238,15 @@
     "focus": "50% 14%"
   },
   {
+    "photo": "ieee-cs-dinner",
+    "title": "IEEE Computer Society DeKUT",
+    "line": "Good conversation",
+    "place": "Kenya",
+    "story": "A long talk about entrepreneurship, branding, luck and hard work.",
+    "note": "",
+    "focus": "60% 50%"
+  },
+  {
     "photo": "microsoft",
     "title": "Microsoft",
     "line": "Learn Student Ambassador",
@@ -156,6 +265,15 @@
     "focus": "50% 30%"
   },
   {
+    "photo": "eps-dinner",
+    "title": "IEEE EPS Summer School",
+    "line": "Conference dinner, July 2026",
+    "place": "South Eastern Kenya University",
+    "story": "Dinner at the IEEE Electronics Packaging Society Summer School 2026.",
+    "note": "",
+    "focus": "50% 60%"
+  },
+  {
     "photo": "showcase",
     "title": "Showcase",
     "line": "Presenting to visitors",
@@ -163,6 +281,15 @@
     "story": "Walking visitors through a build at an outdoor innovation showcase.",
     "note": "",
     "focus": "70% 40%"
+  },
+  {
+    "photo": "shos-field",
+    "title": "SHOS",
+    "line": "Smart Hive Optimization System, 2025",
+    "place": "Out in the field",
+    "story": "On the road to meet beekeepers and validate their problems before building. What we heard paused the idea at research stage.",
+    "note": "Lesson: validate with users before you build.",
+    "focus": "40% 40%"
   },
   {
     "photo": "ieee-imas",
@@ -183,6 +310,15 @@
     "focus": "50% 45%"
   },
   {
+    "photo": "cyber-hygiene",
+    "title": "Cyber Hygiene for SMEs",
+    "line": "Training room",
+    "place": "Kenya",
+    "story": "In the #CyberHygiene4SMEs training room.",
+    "note": "",
+    "focus": "80% 35%"
+  },
+  {
     "photo": "vex-robot",
     "video": "vex-robot",
     "title": "Robotics showcase",
@@ -193,6 +329,15 @@
     "focus": "50% 50%"
   },
   {
+    "photo": "talk-green-labs",
+    "title": "Jacob’s Ladder Africa",
+    "line": "Green Labs, 2025",
+    "place": "Kenya",
+    "story": "Speaking during the Green Labs startup programme, a year of discovery, bootcamps, proof of concept and fieldwork.",
+    "note": "",
+    "focus": "40% 35%"
+  },
+  {
     "photo": "talk-stage",
     "title": "On stage",
     "line": "Talk",
@@ -200,6 +345,17 @@
     "story": "Taking questions after a talk.",
     "note": "",
     "focus": "45% 40%"
+  },
+  {
+    "photo": "ksyp-venue",
+    "video": "ksyp-venue",
+    "title": "IEEE KSYP Congress",
+    "line": "The venue at night, 2026",
+    "place": "FK Resort, Nyeri",
+    "story": "FK Resort after dark, where we hosted the KSYP Congress.",
+    "note": "",
+    "focus": "50% 40%",
+    "mosaic": false
   },
   {
     "photo": "makerspace-shelf",
@@ -218,6 +374,16 @@
     "story": "With the Umemesense team at TechX.",
     "note": "",
     "focus": "40% 40%"
+  },
+  {
+    "photo": "cas-school",
+    "title": "IEEE CASS Seasonal School",
+    "line": "Group photo",
+    "place": "Kenya",
+    "story": "With the IEEE Circuits and Systems Society Seasonal School group.",
+    "note": "",
+    "focus": "50% 85%",
+    "mosaic": false
   },
   {
     "photo": "conference",
@@ -267,6 +433,16 @@
     "story": "Another printer coming together for the Hub’s makerspace.",
     "note": "",
     "focus": "50% 20%",
+    "mosaic": false
+  },
+  {
+    "photo": "highlands-visit",
+    "title": "Industry visit",
+    "line": "Highlands, March 2024",
+    "place": "Kenya",
+    "story": "Overalls on for a visit to the Highlands drinks factory.",
+    "note": "",
+    "focus": "50% 70%",
     "mosaic": false
   },
   {

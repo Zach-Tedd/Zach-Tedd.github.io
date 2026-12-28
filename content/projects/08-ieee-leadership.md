@@ -6,7 +6,7 @@ role: Secretary, IEEE Computer Society DeKUT
 when: 2023 – now
 stack: Leadership, events, sponsorship, web
 status: Current
-cover: ieee-cs-techx
+cover: ksyp-certificate
 links: []
 ---
 
@@ -23,9 +23,19 @@ As webmaster for IEEE DeKUT and the Computer Society I ran the branch website: e
 ## KSYP Congress
 On the Industry Liaison Committee I wrote proposals and concept notes to bring in sponsors and partners. I received a Certificate of Appreciation for planning and execution.
 
-> 2026 | certificate of appreciation, KSYP
+![Receiving a Certificate of Appreciation at the IEEE KSYP Congress 2026](ksyp-certificate)
 
 ## The rooms
-Venues, catering, accommodation, gala dinners, team-building: the logistics that make an event work.
+Venues, catering, accommodation, gala dinners, team-building: the logistics that make an event work. This is FK Resort in Nyeri, where we hosted KSYP 2026.
 
-![IEEE IMAS 2025](ieee-imas)
+!video[FK Resort at night, the venue for the KSYP Congress](ksyp-venue "whole")
+
+## Team DeKUT
+Our team for IEEEXtreme 2024, IEEE’s 24-hour programming contest.
+
+![The DeKUT team for IEEEXtreme, October 2024](ieeextreme-2024 "whole")
+
+## Good conversations
+An evening with the IEEE Computer Society DeKUT, talking about entrepreneurship, branding, luck and hard work.
+
+![A dinner conversation with the IEEE Computer Society DeKUT](ieee-cs-dinner)

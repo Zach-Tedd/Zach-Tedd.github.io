@@ -6,7 +6,7 @@ role: Sole designer and engineer
 when: 2026
 stack: Python, scikit-learn, LightGBM, pytest, GitHub Actions
 status: Public
-cover: ph-bench
+cover: bench-results
 links:
   - label: Repo on GitHub
     href: https://github.com/Zach-Tedd/mle-bugbench
@@ -25,7 +25,12 @@ Each task has a buggy starter, a reference fix, a weighted rubric and an automat
 ## What I found
 Asked realistically, the models wrote leak-free code 7 times in 12. Asked blind, 11 in 12. Both missed hidden duplicate rows.
 
-> 7 / 12 | leak-free, realistic prompts
+![Bar chart: tasks solved without leakage by ChatGPT and Claude, from 4 and 3 of 6 with a data preview up to 6 of 6](bench-results "fit")
+
+## Where they slipped
+They fixed every leak they could see in the code, and missed the ones that only show in the data or depend on where the model will be used.
+
+![Table: leak-free runs per task under each condition](bench-tasks "fit")
 
 ## Honest grading
 Reading answers that failed but were actually correct, I found and fixed 5 flaws in my own graders, each with a regression test.

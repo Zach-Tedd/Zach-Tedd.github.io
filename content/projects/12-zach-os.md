@@ -6,7 +6,7 @@ role: Product owner and developer
 when: Nov 2026
 stack: React 19, TypeScript, Vite, Framer Motion, Dexie, Workbox
 status: Live · I use it daily
-cover: ph-planner
+cover: zach-os
 links:
   - label: Open the app
     href: https://zach-tedd.github.io/zach-os
@@ -17,14 +17,24 @@ links:
 ## Why
 I needed a daily structure for building, business, classes and exams that motivates rather than nags, works offline and keeps my data on my phone.
 
-> Offline | data stays on the phone
+![Three Zach OS screens: today, the focus timer and the weekly report](zach-os "whole")
 
-## How it works
-Day templates, activities with goals, a focus timer that catches up after the phone sleeps, and flip-to-focus: put the phone face down to start.
+## A day with goals
+Day templates set the shape. Each activity can carry a goal and objectives, so “done” means something.
 
-> Flip | to focus
+![An activity with a goal and three objectives](zach-os-goals "whole")
+
+## Flip to focus
+Put the phone face down and the timer starts. It catches up after the phone sleeps, and Home Girl works beside me until it ends.
+
+![The focus timer with Home Girl at her desk](zach-os-focus "whole")
+
+## The week, honestly
+A weekly report of what I planned, what got done and what moved. The screen shows the app’s demo week.
+
+![The weekly report, showing the built-in demo week](zach-os-week "whole")
 
 ## Built to last
-Pure logic in a tested core, an append-only change log with undo, and JSON backup with validation. CI runs typecheck, tests and the Pages deploy.
+Offline-first, with the data kept on the phone. Pure logic in a tested core, an append-only change log with undo, and JSON backup with validation. CI runs typecheck, tests and the Pages deploy.
 
 > 32 | tests passing

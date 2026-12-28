@@ -23,4 +23,4 @@ Websites, Google Business Profiles, social media, WhatsApp Business, content str
 ## A resort audit
 For Juniper Green Gardens I audited their presence across Google, Booking.com, Trustpilot, Airbnb, Analytics and Meta Business Suite, then recommended a marketing and posting strategy the client implemented.
 
-![Placeholder](ph-flow)
+> 6 | platforms audited

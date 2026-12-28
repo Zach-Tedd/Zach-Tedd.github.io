@@ -6,14 +6,19 @@ role: Organiser and speaker
 when: Ongoing
 stack: Talks, demos, community events
 status: Ongoing
-cover: js-ai-nairobi
+cover: devfest-talk
 links: []
 ---
 
 ## GDG Nyeri
 I organise technical events and make AI, ML and developer topics practical through demos and discussion. Talks covered the Matter smart-home protocol, design thinking and TinyML.
 
-![Talk](talk-stage)
+![Speaking at Google DevFest in the Mt Kenya region](devfest-talk)
+
+## Meetups at the Hub
+Local tech people in one room at Mt Kenya Innovation Hub, talking through new trends and how they apply to entrepreneurship.
+
+![Speaking at a Mt Kenya Innovation Hub meetup](hub-meetup)
 
 ## In the wider community
 Meetups and conferences across Kenya, from JS & AI Nairobi to IEEE IMAS.

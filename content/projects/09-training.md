@@ -6,14 +6,14 @@ role: Trainer, programme lead and mentor
 when: 2024 – now
 stack: IoT, ML, computer vision, data, digital presence
 status: 260+ people · 26 enterprises
-cover: hubiquitous-cohort
+cover: hubiquitous-red
 links: []
 ---
 
 ## HUBiquitous
 I joined WAZIUP’s HUBiquitous programme as a trainee, then led the next cohort: material, student projects and a fee-based model to keep it running.
 
-![HUBiquitous cohort at DeKUT](hubiquitous-cohort)
+![The HUBiquitous group at DeKUT](hubiquitous-red "whole")
 
 ## Mt Kenya Innovation Hub
 60+ people trained, from children in robotics and Scratch to older professionals bringing AI into their work.

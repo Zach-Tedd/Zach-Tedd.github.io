@@ -46,10 +46,10 @@ async function photo(key) {
   for (const [k, width] of Object.entries(SIZES)) {
     const file = `img/${key}-${k}.webp`;
     const target = path.join(out, file);
-    await sharp(src).rotate()
-      .resize({ width: Math.min(width, w), withoutEnlargement: true })
-      .webp({ quality: k === 's' ? 72 : 82, alphaQuality: 90 })
-      .toFile(target);
+    const copy = sharp(src).rotate().resize({ width: Math.min(width, w), withoutEnlargement: true });
+    // Shrinking softens a photo, so give photos (not drawings) a little edge back.
+    if (/\.jpe?g$/i.test(src) && w > width * 1.1) copy.sharpen({ sigma: 0.6, m1: 0.5, m2: 1.4 });
+    await copy.webp({ quality: k === 's' ? 78 : 84, alphaQuality: 90 }).toFile(target);
     files[k] = file;
   }
   const { data } = await sharp(src).rotate().flatten({ background: '#f3f4f6' })
@@ -105,31 +105,35 @@ async function heroPhoto(key, focus) {
 // Inside a step: paragraphs, one optional image line ![alt](photo-key),
 // or one optional stat line "> 92.3% | precision, up from 85.4%".
 // To steer a crop, add a focus after the photo: ![alt](photo-key "50% 20%").
+// Two words work in the same place, for photos and clips: "whole" shows all of it
+// on a soft backdrop (tall photos), "fit" shows all of it on plain grey (charts).
 function parseProject(file, raw) {
   const { data, content } = matter(raw);
   const slug = path.basename(file, '.md').replace(/^\d+-/, '');
   const steps = content.split(/^## /m).slice(1).map((block) => {
     const [title, ...rest] = block.split('\n');
-    let image = null, alt = '', stat = null, video = null, focus = '';
+    let image = null, alt = '', stat = null, video = null, focus = '', mode = '';
     const paras = [];
     for (const line of rest.join('\n').split(/\n\s*\n/)) {
       const t = line.trim();
       if (!t) continue;
-      const vid = t.match(/^!video\[(.*?)\]\((\S+?)\)$/);
+      const vid = t.match(/^!video\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
       const img = t.match(/^!\[(.*?)\]\((\S+?)(?:\s+"(.+?)")?\)$/);
       const st = t.match(/^>\s*(.+?)\s*\|\s*(.+)$/);
-      if (vid) { alt = vid[1]; image = vid[2]; video = `media/${vid[2]}.mp4`; }
+      if (vid) { alt = vid[1]; image = vid[2]; video = `media/${vid[2]}.mp4`; focus = vid[3] || ''; }
       else if (img) { alt = img[1]; image = img[2]; focus = img[3] || ''; }
       else if (st) stat = { value: st[1], label: st[2] };
       else paras.push(t.replace(/\n/g, ' '));
     }
-    return { title: title.trim(), text: paras, image, alt, stat, video, focus };
+    if (focus === 'whole' || focus === 'fit') { mode = focus; focus = ''; }
+    return { title: title.trim(), text: paras, image, alt, stat, video, focus, mode };
   });
   return { slug, ...data, links: data.links || [], steps };
 }
 
 // With "sizes", the browser picks the sharpest file it needs for that screen.
-const srcset = (p) => [...new Map(Object.entries(SIZES).map(([k, w]) => [Math.min(w, p.w), p[k]]))]
+// A small photo has the same width in two sizes: keep the lighter file of the pair.
+const srcset = (p) => [...new Map(Object.entries(SIZES).reverse().map(([k, w]) => [Math.min(w, p.w), p[k]]))]
   .map(([w, f]) => `${f} ${w}w`).join(', ');
 const pic = (p, size = 's', alt = '', cls = '', focus = '', lazy = true, sizes = '') => p
   ? `<img class="${cls}"${sizes ? ` srcset="${srcset(p)}" sizes="${sizes}"` : ''} src="${p[size]}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${focus ? ` style="object-position:${esc(focus)}"` : ''}>`
@@ -196,7 +200,7 @@ async function main() {
     NAME_UPPER: esc(site.name.toUpperCase()),
     STATEMENT: renderStatement(site.statement),
     STATS: site.stats.map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${s.href ? `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.value)}</a>` : esc(s.value)}</dd></div>`).join(''),
-    GALLERY: gallery.map((g, i) => `<button class="tile" data-i="${i}" aria-label="Open photo: ${esc(g.title)}, ${esc(g.line)}"><span class="film">${pic(g.p, 's', '', 'media', g.focus)}</span></button>`).join(''),
+    GALLERY: gallery.map((g, i) => `<button class="tile" data-i="${i}" aria-label="Open photo: ${esc(g.title)}, ${esc(g.line)}"><span class="film">${pic(g.p, 's', '', 'media', g.focus, true, '(max-width: 700px) 240px, 34vw')}</span></button>`).join(''),
     GALLERY_JSON: JSON.stringify(galleryData).replace(/</g, '\\u003c'),
     MOSAIC: renderMosaic(gallery),
     WORK_LIST: renderFilters(projects) + projects.map((p, i) => renderRow(p, i, projects.length, false)).join(''),
@@ -291,27 +295,29 @@ function renderRow(p, i, n, extra) {
 
 // The picture for one project step. Very tall photos and clips are shown whole,
 // on a soft backdrop made from the same photo, instead of being cut down to a strip.
-function stepMedia(s, lazy = true) {
+const showWhole = (s) => s.mode === 'whole' || (s.mode !== 'fit' && s.p.w / s.p.h < 0.6);
+const isTall = (s) => Boolean(s.p) && showWhole(s) && s.p.w / s.p.h < 0.85;
+function stepMedia(s) {
   if (!s.p) return s.stat ? statCard(s.stat) : '';
-  const cut = s.image.includes('cutout') ? ' cut' : '';
+  const cut = s.image.includes('cutout') ? ' cut' : s.mode === 'fit' ? ' fit' : '';
   const main = s.video
-    ? `<video class="media" src="${esc(s.video)}" poster="${s.p.m}" muted loop playsinline autoplay preload="none" aria-label="${esc(s.alt)}"></video>`
-    : pic(s.p, 'm', s.alt, `media${cut}`, s.focus, lazy, '(max-width: 860px) 94vw, 62vw');
-  if (cut || s.p.w / s.p.h >= 0.6) return main;
-  return `<span class="whole">${pic(s.p, 's', '', 'back', '', lazy)}${main}</span>`;
+    ? `<video class="media${cut}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ''} data-src="${esc(s.video)}" data-poster="${s.p.m}" muted loop playsinline preload="none" aria-label="${esc(s.alt)}"></video>`
+    : pic(s.p, 'm', s.alt, `media${cut}`, s.focus, true, '(max-width: 860px) 94vw, 62vw');
+  if (cut || !showWhole(s)) return main;
+  return `<span class="whole">${pic(s.p, 's', '', 'back')}${main}</span>`;
 }
 
 function renderProject(p, i, all) {
   const next = all[(i + 1) % all.length];
   const meta = [['Role', p.role], ['When', p.when], ['Stack', p.stack], ['Status', p.status]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  const layers = p.steps.map((s, j) => `<div class="layer${j === 0 ? ' on' : ''}">${stepMedia(s, j > 0)}</div>`).join('');
+  const layers = p.steps.map((s, j) => `<div class="layer${j === 0 ? ' on' : ''}">${stepMedia(s)}</div>`).join('');
   const steps = p.steps.map((s, j) => `
     <section class="step${j === 0 ? ' on' : ''}" data-j="${j}">
       <span class="sn">${String(j + 1).padStart(2, '0')}</span>
       <h3>${esc(s.title)}</h3>
       ${s.text.map((t) => `<p>${esc(t)}</p>`).join('')}
-      <div class="mob">${stepMedia(s)}</div>
+      <div class="mob${isTall(s) ? ' tall' : ''}">${stepMedia(s)}</div>
     </section>`).join('');
   const links = p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">+ ${esc(l.label)}</a>`).join('');
   return `
@@ -343,7 +349,7 @@ function renderAbout(a) {
       <h2 class="ahl">${a.headline.map((l) => `<span class="ln"><span>${esc(l)}</span></span>`).join('')}</h2>
     </div>
     <div class="agrid">
-      <figure class="aphoto">${pic(a.p, 'm', 'Zachary Odhiambo', 'media', '50% 20%', false, '(max-width: 860px) 94vw, 40vw')}</figure>
+      <figure class="aphoto">${pic(a.p, 'm', 'Zachary Odhiambo', 'media', '50% 20%', true, '(max-width: 860px) 94vw, 40vw')}</figure>
       <div class="abio">
         ${a.bio.map((b) => `<p>${esc(b)}</p>`).join('')}
         <ul class="skills">${a.skills.map((s) => `<li>+ ${esc(s)}</li>`).join('')}</ul>

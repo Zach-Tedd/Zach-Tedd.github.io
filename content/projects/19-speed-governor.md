@@ -6,19 +6,19 @@ role: Builder
 when: First year at DeKUT
 stack: IoT, LiDAR sensing, custom AGVs, fleet dashboard
 status: Stopped
-cover: ph-road
+cover: agv-board
 links: []
 ---
 
 ## The idea
 Monitor driver behaviour, tampering and road conditions; predict accident risk from rain, mud and speed; slow the vehicle automatically.
 
-![Placeholder](ph-road)
+![Wiring on one of the test AGVs](agv-board)
 
 ## The demo
-Built and demoed on custom IoT-built AGVs (RC cars), with videos for both challenges.
+Built and demoed on custom IoT-built AGVs (RC cars), with videos for both challenges. This is one of the test vehicles.
 
-> 2 | global challenges entered
+!video[One of the test AGVs driving, seen from above](agv-run "whole")
 
 ## Why it stopped
 No partner to build at full scale, built-in vehicle tech was spreading, and drivers resisted losing control. Market timing and user acceptance matter as much as the tech.

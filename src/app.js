@@ -388,7 +388,7 @@
       const W = innerWidth, H = innerHeight, phone = W < 560;
       const pad = phone ? 14 : Math.max(24, W * 0.032);
       const top = phone ? 70 : 76;
-      const bottom = phone ? 190 : 150;
+      const bottom = phone ? 222 : 150;
       const aw = W - pad * 2, ah = H - top - bottom;
       const s = Math.min(aw / item.w, ah / item.h);
       const w = Math.round(item.w * s), h = Math.round(item.h * s);
@@ -399,6 +399,12 @@
       fig.innerHTML = '';
       lb.style.setProperty('--lbc', roomColour(item.color));
       blur.src = item.s;
+      // Keep long titles beside the photo, not on top of it.
+      const room = fit(item).left - title.offsetLeft - 24;
+      const beside = room >= 130;
+      lb.style.setProperty('--lbtw', beside ? room + 'px' : 'min(560px, 70vw)');
+      if (beside) lb.style.setProperty('--lbfs', Math.min(26, innerWidth * 0.02, room / 9.3).toFixed(1) + 'px');
+      else lb.style.removeProperty('--lbfs');
       if (item.video) {
         const v = document.createElement('video');
         v.src = item.video; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true; v.loop = true;
@@ -552,6 +558,19 @@
     });
   }
 
+  /* ---------- Project clips: downloaded only when their page is open, played only while they show ---------- */
+  function syncClip(v) {
+    const layer = v.closest('.layer');
+    if (v.inView && !v.poster) v.poster = v.dataset.poster;
+    if (v.inView && (!layer || layer.classList.contains('on'))) {
+      if (reduced) v.controls = true;
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      if (!reduced) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    } else v.pause();
+  }
+  const clips = new IntersectionObserver((ens) => ens.forEach((en) => { en.target.inView = en.isIntersecting; syncClip(en.target); }), { rootMargin: '150px 0px' });
+  $$('.project video').forEach((v) => { v.muted = true; clips.observe(v); });
+
   /* ---------- Project pages: pinned image follows the step in view ---------- */
   $$('.project').forEach((p) => {
     const steps = $$('.step', p);
@@ -564,6 +583,7 @@
         layers.forEach((l, k) => {
           l.classList.toggle('on', k === j);
           const img = $('img', l); if (img && k <= j + 1) img.loading = 'eager';
+          const v = $('video', l); if (v) syncClip(v);
         });
       });
     }, { rootMargin: '-45% 0px -45% 0px' });

@@ -18,6 +18,8 @@ npx serve dist         # open http://localhost:3000
 4. Write each step as a `## Heading` with text under it, plus either:
    - an image: `![Alt text](eco-node)` (file name without extension), or
    - an image with a focus, if the crop cuts something off: `![Alt text](eco-node "50% 20%")`, or
+   - a picture shown in full: `![Alt text](eco-node "whole")` puts it on a soft backdrop (tall or wide photos), and `"fit"` puts it on plain grey (charts and drawings), or
+   - a short silent clip: `!video[Alt text](eco-run "whole")`, with `media/eco-run.mp4` and a still at `photos/eco-run.jpg`, or
    - a figure: `> 92.3% | precision, up from 85.4%`
 5. Commit and push. The site rebuilds itself.
 
