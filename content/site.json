@@ -68,7 +68,7 @@
       "value": "260+ people · 26 enterprises"
     }
   ],
-  "collage": ["bench-code", "douse-toast", "digital-shops", "keyword-net", "dsail-wild", "governor-stop", "shos-comb", "dryer-board", "ecg-paper", "nexpro-site", "ecoguard-node", "dsail-sound"],
+  "collage": ["bench-code", "catalogue-shelf", "douse-toast", "robot-arm", "digital-shops", "mzuri-watch", "dsail-wild", "review-grants", "shos-comb", "smart-parking", "nexpro-site", "keyword-net", "catalogue-sku"],
   "about": {
     "headline": [
       "I turn ideas into",
@@ -78,6 +78,7 @@
     "photo2": "microsoft",
     "bio": [
       "I’m a Kenyan engineer, trainer and founder. I build across machine learning, computer vision, IoT and hardware.",
+      "I wanted mechatronics and landed in Computer Science. It turned out to be the right place: hardware at the Innovators Club, IEEE, then machine learning. I began training others, and that grew into community work and a business.",
       "I’ve trained 260+ people, from children to CEOs, and 26 enterprises in going digital. And I’m building ForZion Technologies to equip schools, hubs and growing organisations.",
       "Computer Science at DeKUT, graduating May 2027."
     ],
@@ -95,6 +96,7 @@
       "WAZIUP · HUBiquitous",
       "DanChurchAid",
       "IEEE Kenya Section",
+      "IEEE TryEngineering",
       "Nexpro Business Solutions",
       "Juniper Green Gardens",
       "GDG Nyeri",
@@ -111,6 +113,11 @@
         "org": "Mt Kenya Innovation Hub",
         "role": "Digital Skills & Innovation Consultant",
         "when": "Jun 2024 – Present"
+      },
+      {
+        "org": "ForZion Technologies",
+        "role": "Founder",
+        "when": "Present"
       },
       {
         "org": "Juniper Green Gardens",
@@ -158,6 +165,14 @@
       {
         "title": "Technical Paper Reviewer · IEEE SIME",
         "year": "2026"
+      },
+      {
+        "title": "Certified STEM Educator · IEEE TryEngineering",
+        "year": ""
+      },
+      {
+        "title": "STEM Grant Reviewer · IEEE TryEngineering",
+        "year": ""
       }
     ]
   },

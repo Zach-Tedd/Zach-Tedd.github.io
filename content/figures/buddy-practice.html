@@ -1,0 +1,19 @@
+<!-- The question and the hint are Buddy's own: item 1.3.i01 in app/curriculum/g7/maths/1.3-fractions.json. -->
+<style>
+.fig-buddy-practice { background: #f7b233; color: #2b1c00; }
+.bp-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.bp-talk { position: absolute; inset: calc(var(--u) * 4); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: calc(var(--u) * 2); font: 500 clamp(14px, calc(var(--u) * 2.95), 24px)/1.22 var(--sans); }
+.bp-talk div { margin: 0; max-width: calc(var(--u) * 66); padding: calc(var(--u) * 2.4) calc(var(--u) * 3.2); border-radius: calc(var(--u) * 3.4); background: #fff; box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 3) rgb(120 70 0 / .2); animation: bp-pop .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.bp-talk small { display: block; margin-bottom: calc(var(--u) * .8); font-size: .72em; font-weight: 600; opacity: .55; }
+.bp-talk .q { margin-bottom: auto; border-top-left-radius: calc(var(--u) * .8); transform-origin: 0 0; animation-delay: .4s; }
+.bp-talk .l { align-self: flex-end; background: #2b1c00; color: #fff; border-bottom-right-radius: calc(var(--u) * .8); transform-origin: 100% 100%; animation-delay: 1.9s; }
+.bp-talk .h { border-bottom-left-radius: calc(var(--u) * .8); transform-origin: 0 100%; animation-delay: 3.3s; }
+.bp-talk .h small { color: #a05c00; opacity: 1; }
+@keyframes bp-pop { from { transform: scale(.7) translateY(14px); opacity: 0; } }
+</style>
+<img class="bp-pic" {{photo:buddy-chapati}} alt="">
+<div class="bp-talk">
+  <div class="q"><small>Buddy</small>Which is bigger: 1/6 or 1/4?</div>
+  <div class="l"><small>Learner</small>One sixth?</div>
+  <div class="h"><small>Hint first</small>Imagine one chapati cut into 6 pieces and another cut into 4.</div>
+</div>

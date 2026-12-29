@@ -26,7 +26,7 @@ The prototype design we took to customers: a hive with motion and weight sensors
 ![The first SHOS prototype design, with each part labelled](shos-hive "fit")
 
 ## What we learned
-Beekeepers didn’t want devices interfering with hive activity, and the market was weak. So we paused at research level. Validating first saved us from building the wrong thing.
+Beekeepers didn’t want devices interfering with hive activity, and the market was weak. So we paused at research level. Validating first saved us from building the wrong thing, and it’s now part of what I teach at the Hub.
 
 ![Honeycomb with honey-filled cells in the shape of a pause sign](shos-comb)
 

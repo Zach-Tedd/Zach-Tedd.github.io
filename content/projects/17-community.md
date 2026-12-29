@@ -11,14 +11,19 @@ links: []
 ---
 
 ## GDG Nyeri
-I organise technical events and make AI, ML and developer topics practical through demos and discussion. Talks covered the Matter smart-home protocol, design thinking and TinyML.
+I help organise DevFest at DeKUT, speak at some editions and MC most of them. My talks have covered the Matter smart-home protocol, design thinking and TinyML.
 
 ![Speaking at Google DevFest in the Mt Kenya region](devfest-talk)
 
 ## Meetups at the Hub
-Local tech people in one room at Mt Kenya Innovation Hub, talking through new trends and how they apply to entrepreneurship.
+Local tech people in one room at Mt Kenya Innovation Hub, talking through new trends and how they apply to entrepreneurship. I MC most of the Hub’s events.
 
 ![Speaking at a Mt Kenya Innovation Hub meetup](hub-meetup)
+
+## Learners pick the topic
+At the Hub, young people choose what they want to know, such as how to protect an idea. A colleague and I find the expert, organise the session and host it.
+
+![A jar full of folded notes, with a card that asks: Who owns my idea?](topic-jar)
 
 ## In the wider community
 Meetups and conferences across Kenya, from JS & AI Nairobi to IEEE IMAS.

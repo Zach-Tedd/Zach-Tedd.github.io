@@ -1,0 +1,28 @@
+<!-- The 14 recorded public scores, in order, from docs/EXPERIMENTS.md in the dischem-product-enrichment repo. -->
+<style>
+.fig-submission-scores { background: radial-gradient(120% 90% at 85% 0%, #c05bff, #8a2be8 50%, #5b14b8); color: #fff; }
+.fig-submission-scores .fig-in { display: flex; align-items: center; justify-content: center; padding: calc(var(--u) * 3) calc(var(--u) * 3) var(--foot); }
+.ss-chart { width: calc(var(--u) * 94); max-height: 100%; overflow: visible; }
+.ss-chart .gl { stroke: rgb(255 255 255 / .2); stroke-width: 2; fill: none; }
+.ss-chart text { fill: #fff; font: 600 29px/1 var(--sans); letter-spacing: -.01em; }
+.ss-chart .gt { text-anchor: end; font-weight: 500; font-size: 25px; opacity: .72; }
+.ss-chart .sub { font-weight: 500; opacity: .86; }
+.ss-chart .ln { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1327.0; animation: ss-draw 4.2s .3s cubic-bezier(.45, .05, .5, 1) both; }
+.ss-chart circle { fill: #fff; stroke: #7a22d6; stroke-width: 5; transform-box: fill-box; transform-origin: center; animation: ss-dot .5s calc(.3s + var(--i) * .3s) cubic-bezier(.3, 1.6, .5, 1) both; }
+.ss-chart .dip { fill: #ffb03a; }
+.ss-chart .out { fill: #7a22d6; stroke: #fff; }
+.ss-chart .end { fill: #5dffb4; }
+.ss-chart g { animation: ss-in .6s calc(.5s + var(--i) * .3s) ease-out both; }
+@keyframes ss-draw { from { stroke-dashoffset: 1327.0; } to { stroke-dashoffset: 0; } }
+@keyframes ss-dot { from { transform: scale(0); } }
+@keyframes ss-in { from { opacity: 0; transform: translateY(10px); } }
+</style>
+<svg class="ss-chart" viewBox="0 0 900 470">
+<path class="gl" d="M64 416.7H880"/><text class="gt" x="52" y="425.7">0.4</text><path class="gl" d="M64 284.2H880"/><text class="gt" x="52" y="293.2">0.5</text><path class="gl" d="M64 151.6H880"/><text class="gt" x="52" y="160.6">0.6</text>
+<path class="ln" d="M86.0 147.7L146.2 115.3L206.3 151.8L266.5 125.8L326.6 113.6L386.8 132.8L446.9 139.5L507.1 111.4L567.2 416.6L627.4 105.7L687.5 119.2L747.7 106.2L807.8 106.7L868.0 107.5"/>
+<circle class="" cx="86.0" cy="147.7" r="11" style="--i:0"/><circle class="" cx="146.2" cy="115.3" r="11" style="--i:1"/><circle class="" cx="206.3" cy="151.8" r="11" style="--i:2"/><circle class="" cx="266.5" cy="125.8" r="11" style="--i:3"/><circle class="" cx="326.6" cy="113.6" r="11" style="--i:4"/><circle class="" cx="386.8" cy="132.8" r="11" style="--i:5"/><circle class="" cx="446.9" cy="139.5" r="11" style="--i:6"/><circle class="" cx="507.1" cy="111.4" r="11" style="--i:7"/><circle class="dip" cx="567.2" cy="416.6" r="11" style="--i:8"/><circle class="out" cx="627.4" cy="105.7" r="11" style="--i:9"/><circle class="" cx="687.5" cy="119.2" r="11" style="--i:10"/><circle class="" cx="747.7" cy="106.2" r="11" style="--i:11"/><circle class="" cx="807.8" cy="106.7" r="11" style="--i:12"/><circle class="end" cx="868.0" cy="107.5" r="15" style="--i:13"/>
+<g style="--i:0"><text x="72.0" y="193.7">0.603</text><text class="sub" x="72.0" y="227.7">first try</text></g>
+<g style="--i:8"><text x="539.2" y="392.6" text-anchor="end">0.400</text><text class="sub" x="539.2" y="426.6" text-anchor="end">text removed on purpose</text></g>
+<g style="--i:9"><text class="sub" x="627.4" y="43.7" text-anchor="middle">used a default,</text><text class="sub" x="627.4" y="77.7" text-anchor="middle">later ruled out</text></g>
+<g style="--i:13"><text x="882.0" y="163.5" text-anchor="end">0.633</text><text class="sub" x="882.0" y="197.5" text-anchor="end">final file</text></g>
+</svg>

@@ -11,7 +11,7 @@ links: []
 ---
 
 ## Solar for a dispensary
-A solar PV installation at a dispensary in Ngamwa, Mukurweini, Nyeri County.
+Ngamwa Solar Afya: a solar PV installation at a dispensary in Ngamwa, Mukurweini, Nyeri County.
 
 ![Solar installation](solar-ground)
 

@@ -1,0 +1,30 @@
+<!-- A made-up product. The values are what the repo's own rules return for it (make demo). No competition data is shown. -->
+<style>
+.fig-enrich-record { background: radial-gradient(120% 90% at 18% 0%, #6f8bff, #3c57f2 52%, #2538c9); color: #fff; }
+.fig-enrich-record .fig-in { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--u) * 3.4) calc(var(--u) * 4) var(--foot); }
+.er-card { width: calc(var(--u) * 91); padding: calc(var(--u) * 2.2) calc(var(--u) * 3) calc(var(--u) * 1.4); border-radius: calc(var(--u) * 3.2); background: #fff; color: #141b45; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 7) rgb(10 20 110 / .34); }
+.er-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: calc(var(--u) * 1.5); font: 700 clamp(12px, calc(var(--u) * 2.5), 20px)/1.1 var(--sans); }
+.er-top span { font-weight: 500; font-size: .82em; color: #6a739f; }
+.er-row { display: grid; grid-template-columns: calc(var(--u) * 14.5) minmax(0, 1fr) max-content; gap: calc(var(--u) * 1.4); align-items: center; height: max(18px, calc(var(--u) * 4.75)); border-top: 1px solid #e7eafb; font: 500 clamp(11px, calc(var(--u) * 2.05), 17px)/1.15 var(--sans); }
+.er-row b { font-weight: 500; color: #6a739f; }
+.er-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 0; animation: er-type .7s calc(.35s + var(--i) * .42s) steps(22) both; }
+.er-row em { display: inline-flex; align-items: center; gap: .45em; padding: .28em .7em; border-radius: 99px; background: #dff8e8; color: #0b6b37; font-style: normal; font-size: .82em; white-space: nowrap; animation: er-pop .45s calc(.8s + var(--i) * .42s) cubic-bezier(.3, 1.5, .5, 1) both; }
+.er-row.none span { color: #8d95bd; }
+.er-row.none em { background: #eef0fa; color: #6a739f; }
+@keyframes er-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes er-pop { from { transform: scale(.4); opacity: 0; } }
+@container (max-width: 480px) { .er-row { grid-template-columns: 72px minmax(0, 1fr) max-content; gap: 7px; } .er-row em { font-size: 9px; padding: .3em .65em; } }
+</style>
+<div class="er-card">
+  <div class="er-top">Sample product <span>Where each value came from</span></div>
+  <div class="er-row" style="--i:0"><b>Name</b><span>Acme GENTLE BABY WASH 400ML</span><em>Record</em></div>
+  <div class="er-row" style="--i:1"><b>Short text</b><span>A mild, tear-free wash for newborn skin.</span><em>Record</em></div>
+  <div class="er-row" style="--i:2"><b>Long text</b><span>A mild wash for delicate skin. Lather onto wet skin and rinse.</span><em>Record</em></div>
+  <div class="er-row" style="--i:3"><b>Ingredients</b><span>oat extract, glycerin</span><em>Key features</em></div>
+  <div class="er-row" style="--i:4"><b>Storage</b><span>Store below 25°C</span><em>Storage line</em></div>
+  <div class="er-row" style="--i:5"><b>Pack</b><span>400 ml, bottle</span><em>Spec table</em></div>
+  <div class="er-row none" style="--i:6"><b>Variant</b><span>Left blank</span><em>No evidence</em></div>
+  <div class="er-row none" style="--i:7"><b>Weight</b><span>Left blank</span><em>No evidence</em></div>
+  <div class="er-row none" style="--i:8"><b>Dimensions</b><span>Left blank</span><em>No evidence</em></div>
+  <div class="er-row none" style="--i:9"><b>Nutrition</b><span>Left blank</span><em>Not asked for</em></div>
+</div>

@@ -358,6 +358,9 @@ function stepMedia(s) {
   return `<span class="whole">${pic(s.p, 's', '', 'back')}${main}</span>${caption(s)}`;
 }
 
+// The longest word sets the size of a title, so no word is ever broken in two.
+const longest = (t) => Math.max(...String(t).split(/\s+|(?<=-)/).map((w) => w.length));
+
 function renderProject(p, i, all) {
   const next = all[(i + 1) % all.length];
   const meta = [['Role', p.role], ['When', p.when], ['Stack', p.stack], ['Status', p.status]]
@@ -375,7 +378,7 @@ function renderProject(p, i, all) {
   <article class="view project" data-view="${esc(p.slug)}" hidden>
     <header class="phead">
       <p class="crumb"><a href="#projects">+ All work</a><span>${String(i + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}</span></p>
-      <h2 class="ptitle">${esc(p.title)}</h2>
+      <h2 class="ptitle" style="--len:${longest(p.title)}">${esc(p.title)}</h2>
       <p class="psum">${esc(p.summary)}</p>
       <dl class="pmeta">${meta}</dl>
       ${links ? `<p class="plinks">${links}</p>` : ''}

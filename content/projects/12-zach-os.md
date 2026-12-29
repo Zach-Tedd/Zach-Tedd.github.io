@@ -19,6 +19,11 @@ I needed a daily structure for building, business, classes and exams that motiva
 
 ![Three Zach OS screens: today, the focus timer and the weekly report](zach-os "whole")
 
+## Where Home Girl came from
+She began as an AI assistant on my laptop that automated my tasks. The laptop died, and I had never pushed the code. Now I publish and back up everything I build, and she’s back, working beside me.
+
+![A dead laptop with a sticky note that says: Push your code!](home-girl-lost)
+
 ## A day with goals
 Day templates set the shape. Each activity can carry a goal and objectives, so “done” means something.
 

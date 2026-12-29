@@ -26,7 +26,7 @@ On the Industry Liaison Committee I wrote proposals and concept notes to bring i
 ![Receiving a Certificate of Appreciation at the IEEE KSYP Congress 2026](ksyp-certificate)
 
 ## The rooms
-Venues, catering, accommodation, gala dinners, team-building: the logistics that make an event work. This is FK Resort in Nyeri, where we hosted KSYP 2026.
+Venues, transport, catering, accommodation and gala dinners: the logistics that make an event work. For TechX I was an ambassador on the logistics committee. This is FK Resort in Nyeri, where we hosted KSYP 2026.
 
 !video[FK Resort at night, the venue for the KSYP Congress](ksyp-venue "whole")
 

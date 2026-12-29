@@ -13,7 +13,7 @@ npx serve dist         # open http://localhost:3000
 ## Add or update a project
 
 1. Put photos in `photos/` (for example `photos/eco-node.jpg`).
-2. Copy any file in `content/projects/` to a new name, e.g. `08-ecoguard.md`. The number sets the order; the rest becomes the link (`#ecoguard`).
+2. Copy any file in `content/projects/` to a new name, e.g. `08-ecoguard.md`. The number sets the order; the rest becomes the link (`#ecoguard`). To slot a page between two others, add a digit: `045-` comes after `04-` and before `05-`.
 3. Fill the frontmatter (title, summary, role, when, stack, status, cover, links).
 4. Write each step as a `## Heading` with text under it, plus either:
    - an image: `![Alt text](eco-node)` (file name without extension), or

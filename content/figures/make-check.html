@@ -1,0 +1,16 @@
+<!-- The words after each tool are its real output in the ml-project-template repo (make check). -->
+<style>
+.fig-make-check { background: radial-gradient(120% 90% at 20% 0%, #3fd0ff, #0f8df0 50%, #0a57c4); color: #fff; }
+.fig-make-check .fig-in { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 2.1); padding: calc(var(--u) * 4) calc(var(--u) * 5) var(--foot); }
+.mc-row { display: grid; grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 24) minmax(0, 1fr); align-items: center; gap: calc(var(--u) * 2.4); height: calc(var(--u) * 11.4); padding: 0 calc(var(--u) * 3.4) 0 calc(var(--u) * 2.2); border-radius: calc(var(--u) * 3.2); background: rgb(255 255 255 / .15); font: 500 clamp(12px, calc(var(--u) * 2.6), 21px)/1.15 var(--sans); }
+.mc-row b { font: 800 clamp(13px, calc(var(--u) * 3), 25px)/1 var(--wide); font-stretch: 125%; }
+.mc-row i { display: grid; place-items: center; width: calc(var(--u) * 7.4); height: calc(var(--u) * 7.4); border-radius: 50%; background: #fff; color: #0a63d1; animation: mc-tick .55s calc(.7s + var(--i) * .75s) cubic-bezier(.3, 1.6, .5, 1) both; }
+.mc-row svg { width: 62%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.mc-row span { animation: mc-out .5s calc(.85s + var(--i) * .75s) ease-out both; }
+@keyframes mc-tick { from { transform: scale(0) rotate(-40deg); } }
+@keyframes mc-out { from { opacity: 0; transform: translateX(-10px); } }
+</style>
+<div class="mc-row" style="--i:0"><i><svg viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></svg></i><b>Style</b><span>All checks passed!</span></div>
+<div class="mc-row" style="--i:1"><i><svg viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></svg></i><b>Types</b><span>no issues found in 4 source files</span></div>
+<div class="mc-row" style="--i:2"><i><svg viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></svg></i><b>Tests</b><span>6 passed</span></div>
+<div class="mc-row" style="--i:3"><i><svg viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></svg></i><b>Coverage</b><span>85%</span></div>

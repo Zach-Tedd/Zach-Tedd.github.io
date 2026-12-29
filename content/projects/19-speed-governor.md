@@ -11,7 +11,7 @@ links: []
 ---
 
 ## The idea
-Monitor driver behaviour, tampering and road conditions; predict accident risk from rain, mud and speed; slow the vehicle automatically.
+We called it Adapti-Speed Pro-Fusion. Fitted to a vehicle already on the road, it would watch driver behaviour, tampering and road conditions, predict accident risk from rain, mud and speed, and slow the vehicle automatically.
 
 ![Wiring on one of the test AGVs](agv-board)
 
